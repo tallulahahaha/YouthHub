@@ -767,14 +767,8 @@ body.bf-open{overflow:hidden}
 .pn-flower{width:min(440px,80vw,52vh);aspect-ratio:1}
 .pn-flower svg{width:100%;height:100%;overflow:visible;animation:pnspin 90s linear infinite}
 @keyframes pnspin{to{transform:rotate(360deg)}}
-.pn-flower .l{transform-box:view-box;transform-origin:0 0;transform:scale(.12) rotate(0deg);opacity:.15;mix-blend-mode:screen;transition:transform 4s cubic-bezier(.45,0,.55,1),opacity 4s ease}
+.pn-flower .l{opacity:.15;mix-blend-mode:screen} /* growing is driven by script, so it works even where animations are switched off */
 .pn-flower .l path{fill-opacity:.36}.pn-flower .l4 path{fill-opacity:.28}
-.pn-flower.in .l,.pn-flower.hold .l{opacity:1}
-.pn-flower.in .l1,.pn-flower.hold .l1{transform:scale(1) rotate(40deg)}
-.pn-flower.in .l2,.pn-flower.hold .l2{transform:scale(1) rotate(-30deg);transition-delay:.2s}
-.pn-flower.in .l3,.pn-flower.hold .l3{transform:scale(1) rotate(50deg);transition-delay:.4s}
-.pn-flower.in .l4,.pn-flower.hold .l4{transform:scale(1) rotate(-45deg);transition-delay:.6s}
-.pn-flower.in .l5,.pn-flower.hold .l5{transform:scale(1)}
 .pn-flower.hold svg{filter:brightness(1.08)}
 .pn-flower svg{transition:filter 1.5s}
 .pn-flower.out .l{transition-delay:0s}
@@ -1275,7 +1269,7 @@ body.tone-focus[data-acc=orange]{--acc:#C4561C;--acc-s:#9A4011;--acc-p:#FF9A5C}
 @media (prefers-reduced-motion:reduce){.rf-card,.rf-card.on,.rf-cat,.rf-world.glide{transition:none}.rf-twig{animation:none}}
 /* Plan B */
 body.tone-focus[data-acc=rose]{--acc:#C23A6E;--acc-s:#962653;--acc-p:#FF8FB8}
-.pb{display:grid;gap:14px;padding-bottom:80px}
+.pb{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:80px}
 .pb-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .pb-steps{display:flex;flex-wrap:wrap;gap:6px}
 .pb-steps span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-weight:600;font-size:.86em;color:var(--muted);background:var(--card)}
@@ -1286,11 +1280,160 @@ body.tone-focus[data-acc=rose]{--acc:#C23A6E;--acc-s:#962653;--acc-p:#FF8FB8}
 .pb-pause:hover{background:var(--sage-soft)}
 .pb-bridge{width:100%;max-height:170px;display:block}
 .pb-cliff{fill:color-mix(in srgb,var(--acc-p) 45%,var(--card));stroke:var(--pop-line);stroke-width:3}
-.pb-cliff.r{fill:color-mix(in srgb,#7FB2FF 45%,var(--card))}
+.pb-cliff.l{fill:color-mix(in srgb,#FFB020 40%,var(--card))}.pb-cliff.r{fill:color-mix(in srgb,#8EDB3A 40%,var(--card))}
 .pb-rope{fill:none;stroke:var(--pop-line);stroke-width:2.5;stroke-dasharray:4 6;opacity:.6}
 .pb-plank{fill:var(--sage-soft);stroke:var(--line);stroke-width:2;opacity:.45;transform-box:fill-box;transform-origin:center;transform:translateY(-14px) scale(.6);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
 .pb-plank.on{fill:#C98A4B;stroke:var(--pop-line);opacity:1;transform:none}
-.pb-me{fill:var(--acc-p);stroke:var(--pop-line);stroke-width:3}.pb-them{fill:#7FB2FF;stroke:var(--pop-line);stroke-width:3}
+.pb-me{fill:#FFB020;stroke:var(--pop-line);stroke-width:3}.pb-them{fill:#8EDB3A;stroke:var(--pop-line);stroke-width:3}
+.pb-plank.fly-l{animation:pbflyl .7s cubic-bezier(.3,1.4,.5,1) both}.pb-plank.fly-r{animation:pbflyr .7s cubic-bezier(.3,1.4,.5,1) both}.pb-plank.fly-m{animation:pbflym .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pbflyl{from{transform:translate(-220px,-60px) rotate(-30deg);opacity:0}}@keyframes pbflyr{from{transform:translate(220px,-60px) rotate(30deg);opacity:0}}@keyframes pbflym{from{transform:translateY(-90px) scale(1.6);opacity:0}}
+.pb-blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pb-blk{display:grid;gap:6px;align-content:start;border:3px solid var(--pop-line);border-radius:18px;padding:12px 14px;box-shadow:0 5px 0 var(--pop-line)}
+.pb-blk.l{background:color-mix(in srgb,#FFB020 30%,var(--card))}.pb-blk.r{background:color-mix(in srgb,#8EDB3A 30%,var(--card))}
+.pb-blk.ghost{border:2.5px dashed var(--line);box-shadow:none;background:transparent;min-height:60px}
+.pb-blk.in.l{animation:pbblkl .6s cubic-bezier(.3,1.4,.5,1) both}.pb-blk.in.r{animation:pbblkr .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pbblkl{from{transform:translateX(-60%) rotate(-6deg);opacity:0}}@keyframes pbblkr{from{transform:translateX(60%) rotate(6deg);opacity:0}}
+.pb-blk-who{font:800 1.05em var(--display);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pb-blk-who i{font-style:normal;font-size:.75em;background:var(--card);border:2px solid var(--pop-line);border-radius:999px;padding:1px 8px}
+.pb-blk b{font-weight:600;line-height:1.3}
+.pb-back{margin-top:16px;display:grid;gap:8px;border:3px solid var(--pop-line);border-radius:20px;padding:14px 16px;background:var(--card);box-shadow:0 5px 0 var(--pop-line)}
+.pb-back h3{margin:0;font:800 1.25em var(--display)}.pb-ask-ok{margin:4px 0 0;font-weight:700}.pb-miss{margin:0;color:var(--muted)}
+.pb-okrow{display:flex;gap:10px;flex-wrap:wrap}
+.pb-back.ok{display:flex;flex-wrap:wrap;align-items:center;gap:10px;box-shadow:none;border-width:2px;background:color-mix(in srgb,#8EDB3A 18%,var(--card))}
+.pb-undo{margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer}
+.pb-prob span{display:block;font:800 .55em var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.pb-prompt{font-size:1.35em;margin-top:6px}
+.pb input[type=text]{border:2px solid var(--pop-line);border-radius:14px;padding:12px 14px;font:inherit;font-size:1.05em;background:var(--card);color:var(--forest);box-sizing:border-box}
+.pb-field{margin-top:8px}.pb-field .qt-own{margin-top:0}
+.pb-deal{display:grid;gap:10px;margin:10px 0 6px}
+.pb-dl{display:flex;align-items:center;gap:14px;text-align:left;border:2.5px solid var(--pop-line);border-radius:16px;padding:14px 16px;background:var(--card);color:var(--forest);font:600 1.1em var(--font);cursor:pointer;transition:background .2s}
+.pb-dl i{flex:none;width:34px;height:34px;border-radius:10px;border:2.5px solid var(--pop-line);display:grid;place-items:center;font-style:normal;font-weight:900;background:var(--card)}
+.pb-dl.on{background:color-mix(in srgb,#8EDB3A 25%,var(--card))}.pb-dl.on i{background:#8EDB3A;animation:lvpop .3s both}
+.pb-qdots{display:flex;gap:6px;margin:6px 0 2px}.pb-qdots i{width:28px;height:7px;border-radius:9px;background:var(--line)}.pb-qdots i.done{background:#FFB020}.pb-qdots i.now{background:var(--forest)}
+.pb-prep{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;text-decoration:none;color:var(--forest);border:2px dashed var(--pop-line);border-radius:16px;padding:12px 16px;margin-bottom:14px}.pb-prep span{font-size:1.4em}.pb-prep small{color:var(--muted)}.pb-prep:hover{background:var(--sage-soft)}
+.pb-drill{margin-top:14px;border-radius:16px;background:var(--sage-soft)}
+.pb-drillbtn{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:12px 16px;font:700 1em var(--font);color:var(--forest);cursor:pointer;text-align:left}.pb-drillbtn small{font-weight:500;color:var(--muted)}.pb-drillbtn i{margin-left:auto;font-style:normal;font-size:1.3em}
+.pb-drill ul{list-style:none;margin:0;padding:0 16px 10px;display:grid;gap:8px}.pb-drill li{display:grid;gap:2px;background:var(--card);border-radius:12px;padding:8px 12px}.pb-drill li b{font-size:.9em}.pb-drill li span{color:var(--muted)}
+.pb-drill details{padding:0 16px 8px}.pb-drill details ul{padding:8px 0 0}.pb-drill summary{cursor:pointer;font-weight:600;color:var(--muted)}
+.pb-drilllink{display:inline-block;margin:0 16px 14px;font-weight:600;color:var(--forest)}
+.pb-table{position:relative;height:440px;margin:4px 0 6px}
+.pb-table svg{position:absolute;inset:0;width:100%;height:100%}.pb-table line{stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:2 6;stroke-linecap:round}.pb-table line.me{stroke:#E59A00}.pb-table line.them{stroke:#5DAA22}
+.pb-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(230px,40%);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;gap:4px;text-align:center;padding:18px;background:var(--pop-yellow);color:#1B1630;border:3px solid var(--pop-line);box-shadow:0 6px 0 var(--pop-line);font:800 clamp(1em,2vw,1.3em)/1.2 var(--display);animation:lvpop .5s both}
+.pb-core small{font:800 .62em var(--display);text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.pb-sp{position:absolute;transform:translate(-50%,-50%);max-width:26%;padding:8px 14px;border-radius:999px;border:2.5px solid var(--pop-line);font-weight:700;line-height:1.2;text-align:center;color:#1B1630;box-shadow:0 3px 0 var(--pop-line);animation:pbsp .45s cubic-bezier(.3,1.5,.5,1) both}
+.pb-sp.me{background:#FFD27A}.pb-sp.them{background:#B9E98F}
+@keyframes pbsp{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+.pb-key{position:absolute;left:0;bottom:0;display:flex;gap:12px;font-weight:700;font-size:.9em}.pb-key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--pop-line)}.pb-key .me::before{background:#FFD27A}.pb-key .them::before{background:#B9E98F}
+.pb-how{margin-top:8px}
+@media (max-width:640px){.pb-table{height:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pb-table svg{display:none}.pb-core{position:relative;left:auto;top:auto;transform:none;width:200px;margin:0 calc(50% - 100px) 8px}.pb-sp{position:static;transform:none;max-width:100%}.pb-key{position:static;width:100%;justify-content:center;margin-top:6px}@keyframes pbsp{from{opacity:0;transform:scale(.3)}}}
+.pb-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.pb-tile{display:grid;justify-items:center;gap:6px;text-align:center;border:2.5px solid var(--pop-line);border-radius:18px;padding:14px 10px;background:var(--card);color:var(--forest);font:700 .98em/1.2 var(--font);box-shadow:0 4px 0 var(--pop-line);cursor:pointer;transition:transform .15s,background .2s}
+.pb-tile span{font-size:2em;line-height:1}.pb-tile:hover{transform:translateY(-2px)}.pb-tile.on{background:#FFD27A;color:#1B1630;transform:translateY(-2px) rotate(-1deg)}
+.pb-tiles.day{grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-bottom:4px}
+.pb-tiles.day::before{content:"";position:absolute;left:6%;right:6%;top:50%;height:5px;border-radius:9px;background:linear-gradient(90deg,#FFE07A,#8ED0FF 55%,#3B3F7A);z-index:0}
+.pb-tiles.day .pb-tile{position:relative;z-index:1;padding:12px 6px}
+.pb-daylab{display:flex;justify-content:space-between;font-weight:700;color:var(--muted);font-size:.85em;margin-top:8px}
+@media (max-width:640px){.pb-tiles.day{grid-template-columns:repeat(3,minmax(0,1fr))}.pb-tiles.day::before{display:none}.pb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pb-dle{font-size:1.4em}
+.pb-tries{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.pb-tries li{display:grid;gap:4px;border-left:5px solid #FFB020;background:var(--sage-soft);border-radius:12px;padding:8px 12px}.pb-tries .h{color:var(--muted)}.pb-tries .f{font-weight:700}
+.pb-fix{display:grid;gap:8px;margin-top:6px;padding:12px;border-radius:14px;background:color-mix(in srgb,#FFB020 18%,var(--card))}
+.pb-heard{text-align:center;display:grid;gap:6px;justify-items:center;padding:24px 8px 10px;animation:lvpop .5s both}.pb-heard-ic{font-size:4em;animation:pbhop 1.2s ease-in-out 2}.pb-heard h2{margin:0;font:800 clamp(1.6em,4vw,2.4em)/1.1 var(--display)}.pb-heard p{margin:0;font-size:1.2em}.pb-heard-big{font-weight:800;font-size:1.4em!important;margin-top:14px!important;color:var(--forest)}
+.pb-car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:none}.pb-car::-webkit-scrollbar{display:none}
+.pb-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;justify-items:center;text-align:center;gap:8px;border:3px solid var(--pop-line);border-radius:24px;padding:28px 20px;background:color-mix(in srgb,#8EDB3A 14%,var(--card));box-shadow:0 5px 0 var(--pop-line)}
+.pb-slide span{font-size:3.6em;line-height:1}.pb-slide b{font:800 1.5em var(--display)}.pb-slide p{margin:0;font-size:1.15em;max-width:34ch}.pb-slide small{color:var(--muted)}
+.pb-carnav{display:flex;justify-content:center;gap:12px}
+.pb-gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:2px dashed var(--pop-line);border-radius:14px;padding:10px 12px;margin:6px 0}.pb-gr b{margin-right:4px}.pb-gr span{background:#FFD27A;color:#1B1630;border-radius:999px;padding:3px 10px;font-weight:700;font-size:.9em}
+button.pb-sp{cursor:pointer;font-family:var(--font);font-size:1em}.pb-sp i{font-style:normal;margin-left:6px}
+.pb-table.focusing .pb-sp:not(.on){opacity:.12}.pb-table.focusing line:not(.on){opacity:.08}.pb-table.focusing .pb-core{opacity:.5}
+.pb-sp.on{z-index:2;font-size:1.15em;box-shadow:0 5px 0 var(--pop-line),0 0 0 6px color-mix(in srgb,#FFB020 35%,transparent)}
+.pb-table .pb-sp,.pb-table line,.pb-core{transition:opacity .35s}
+.pb-hint{text-align:center;color:var(--muted);font-weight:600;margin:0}
+.pb-focus{display:grid;gap:8px;border:3px solid var(--pop-line);border-radius:20px;padding:14px 16px;background:var(--card);box-shadow:0 5px 0 var(--pop-line);animation:lvpop .35s both}.pb-focus-lab{font:800 .75em var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.pb-focus > b{font:800 1.3em var(--display)}.pb-focus h3{margin:6px 0 0}.pb-unfocus{justify-self:start}
+.pb-focus .pb-tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}@media (max-width:640px){.pb-focus .pb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pb-about{display:block;font-weight:700;color:var(--muted);margin-bottom:4px}
+@property --bl{syntax:'<number>';inherits:true;initial-value:0}
+.pb-card{background:var(--card);border:2.5px solid var(--pop-line);border-radius:22px;padding:18px 20px;box-shadow:0 5px 0 var(--pop-line)}
+.pb-card .qt-q{margin-top:0}
+.pb-go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:8px 0}
+.pb-start{font-size:1.3em;padding:16px 30px}
+body.pbx-on{overflow:hidden}body.pbx-on .bf-btn{z-index:77}
+.pbx{position:fixed;inset:0;z-index:74;display:grid;grid-template-rows:auto auto 1fr;color:#1B1630;font-family:var(--font);
+  background:linear-gradient(90deg,var(--ca) 0%,var(--ca) calc(50% - var(--bl)*48%),var(--cb) calc(50% + var(--bl)*48%),var(--cb) 100%);
+  transition:--bl 1.4s ease;animation:pbxin .45s ease both;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+@keyframes pbxin{from{opacity:0;transform:scale(1.03)}}
+.pbx-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:12px;padding:14px max(16px,2vw) 6px}
+.pbx-x,.pbx-break{border:2.5px solid #1B1630;background:rgba(255,255,255,.85);color:#1B1630;border-radius:999px;font:700 1em var(--font);padding:10px 16px;cursor:pointer;box-shadow:0 3px 0 #1B1630}
+.pbx-pill{justify-self:center;max-width:min(720px,100%);text-align:center;background:#fff;border:3px solid #1B1630;border-radius:999px;padding:10px 26px;box-shadow:0 6px 0 #1B1630;font:800 clamp(1.05em,2.4vw,1.5em)/1.25 var(--display);animation:pbxdrop .8s cubic-bezier(.3,1.5,.5,1) .15s both}
+.pbx-pill small{display:block;font:800 .55em var(--display);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+@keyframes pbxdrop{from{transform:translateY(-160%)}}
+.pbx-also{text-align:center;font-weight:700;opacity:.75;padding:6px 0 4px}
+.pbx-scroll{overflow-y:auto;overflow-x:hidden;padding:10px max(16px,3vw) 110px;min-height:0}
+.pbx-split{display:grid;grid-template-columns:1fr 1fr;gap:max(16px,4vw);max-width:1200px;margin:0 auto}
+.pbx-half{display:grid;justify-items:center;gap:10px;text-align:center;padding:10px}
+.pbx-role{font:800 .85em var(--display);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.pbx-me{font-size:5em;line-height:1;animation:lvpop .4s both}
+.pbx-name{width:min(320px,100%);text-align:center;font:800 1.5em var(--display);border:3px solid #1B1630;border-radius:16px;padding:10px;background:rgba(255,255,255,.9);color:#1B1630}
+.pbx-lab{font-weight:800;margin-top:6px}
+.pbx-cols{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pbx-col{width:40px;height:40px;border-radius:50%;border:3px solid #1B1630;cursor:pointer}.pbx-col.on{box-shadow:0 0 0 4px #fff,0 0 0 7px #1B1630}
+.pbx-emos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:340px}.pbx-emo{font-size:1.6em;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.55);padding:6px 0;cursor:pointer}.pbx-emo.on{border-color:#1B1630;background:#fff;transform:scale(1.12)}
+.pbx-center{display:grid;justify-items:center;padding:18px 0}.pbx-go{font-size:1.35em;padding:16px 34px}
+.pbx-mid{align-content:center;min-height:60vh}
+.pbx-thread{position:relative;display:flex;flex-direction:column;gap:30px;max-width:1150px;margin:0 auto}
+.pbx-svg{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
+.pbx-svg path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 10;opacity:.9}
+.pbx-svg path.new{animation:pbxthread 1s ease both}@keyframes pbxthread{from{opacity:0}}
+.pbx-row{position:relative;z-index:1;display:flex}.pbx-row.L{justify-content:flex-start;padding-right:42%}.pbx-row.R{justify-content:flex-end;padding-left:42%}.pbx-row.C{justify-content:center}
+.pbx-b,.pbx-compose{display:flex;gap:12px;align-items:flex-start;max-width:100%;background:#fff;border:3px solid #1B1630;border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 #1B1630;animation:pbxpop .45s cubic-bezier(.3,1.5,.5,1) both}
+.pbx-row.L .pbx-b{border-bottom-left-radius:6px}.pbx-row.R .pbx-b{border-bottom-right-radius:6px}
+@keyframes pbxpop{from{opacity:0;transform:translateY(16px) scale(.92)}}
+.pbx-b p{margin:4px 0 0;font:600 clamp(1.1em,2vw,1.35em)/1.35 var(--font)}
+.pbx-who{font:800 .95em var(--display)}.pbx-who span{font-weight:600;opacity:.65}
+.pbx-av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.7em;border:3px solid #1B1630}
+.pbx-tick{background:#fff;border:2.5px solid #1B1630;border-radius:999px;padding:6px 16px;font-weight:800;animation:pbxpop .4s both}
+.pbx-note{background:rgba(255,255,255,.9);border:2px dashed #1B1630;border-radius:999px;padding:6px 18px;font-weight:700}
+.pbx-compose{flex:1;box-shadow:0 0 0 6px rgba(255,255,255,.55),0 8px 0 #1B1630}.pbx-compose > div{flex:1;min-width:0;display:grid;gap:8px}
+.pbx-compose h3{margin:0;font:800 clamp(1.2em,2.4vw,1.6em)/1.2 var(--display)}
+.pbx-compose textarea{width:100%;box-sizing:border-box;font:600 clamp(1.1em,2vw,1.3em)/1.4 var(--font);border:2.5px solid #1B1630;border-radius:14px;padding:12px 14px;resize:vertical;min-height:70px;color:#1B1630;background:#fff}
+.pbx-chips{display:flex;flex-wrap:wrap;gap:8px}.pbx-chips.c{justify-content:center}
+.pbx-chip{border:2px solid #1B1630;background:#fff;color:#1B1630;border-radius:999px;padding:7px 14px;font:700 .95em var(--font);cursor:pointer}
+.pbx-chip.st{background:color-mix(in srgb,var(--c) 30%,#fff);border-style:dashed}.pbx-chip.on{background:var(--c,#FFD27A);transform:translateY(-2px)}
+.pbx-btns{display:flex;flex-wrap:wrap;gap:10px}.pbx-btns.c{justify-content:center}
+.pbx-card{display:grid;justify-items:center;gap:10px;text-align:center;max-width:640px;background:#fff;border:3px solid #1B1630;border-radius:28px;padding:26px 24px;box-shadow:0 8px 0 #1B1630;animation:pbxpop .5s both}
+.pbx-card h2{margin:0;font:800 clamp(1.6em,4vw,2.4em)/1.1 var(--display)}.pbx-card p{margin:0}
+.pbx-big{font-size:3.6em;line-height:1}.pbx-strong{font:800 1.3em var(--display)}.pbx-soft{opacity:.7}
+.pbx-heard .pb-car{width:100%}.pbx-heard .pb-slide{background:#F6F3EA}
+.pbx-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;padding-top:18px;max-width:1150px;margin:0 auto}
+.pbx-undo{border:2px solid #1B1630;background:rgba(255,255,255,.85);border-radius:999px;padding:8px 14px;font:700 .95em var(--font);cursor:pointer}
+.pbx-drill{margin-left:auto;max-width:420px;background:#fff;border:2.5px solid #1B1630;border-radius:18px;overflow:hidden}
+.pbx-drill > button{width:100%;text-align:left;border:0;background:none;padding:10px 14px;font:800 1em var(--font);cursor:pointer}.pbx-drill small{font-weight:500;opacity:.7}
+.pbx-drill ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;gap:6px;max-height:40vh;overflow:auto}.pbx-drill li{display:grid;gap:2px;font-size:.92em}.pbx-drill li span{opacity:.7}
+.pbx-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:20px;max-width:1250px;margin:0 auto;align-items:start}
+.pbx-said{display:grid;gap:8px}.pbx-said.R{text-align:right;justify-items:end}.pbx-saidh{display:flex;align-items:center;gap:8px;font:800 1.1em var(--display)}.pbx-said.R .pbx-saidh{flex-direction:row-reverse}
+.pbx-said span{background:#fff;border:2.5px solid #1B1630;border-radius:16px;padding:8px 12px;font-weight:600;box-shadow:0 3px 0 #1B1630}
+.pbx-mid .pbx-how,.pbx-how{text-align:center;margin:4px 0 12px;font:800 clamp(1.5em,3vw,2.2em)/1.1 var(--display)}
+.pbx-ideas{display:grid;gap:12px}.pbx-empty{text-align:center;font-weight:700;opacity:.75}
+.pbx-idea{position:relative;background:#fff;border:3px solid #1B1630;border-left:10px solid var(--c);border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 #1B1630;transition:background .5s}
+.pbx-idea.new{animation:pbxpop .45s both}.pbx-idea p{display:flex;align-items:center;gap:10px;margin:0 28px 10px 0;font:700 1.2em var(--font)}.pbx-idea .pbx-av{width:38px;height:38px;font-size:1.2em}
+.pbx-idea.both{background:linear-gradient(90deg,color-mix(in srgb,var(--ca) 55%,#fff),color-mix(in srgb,var(--cb) 55%,#fff));border-left-color:#1B1630}
+.pbx-votes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pbx-vote{border:2.5px solid #1B1630;border-radius:14px;padding:9px;background:#fff;font:700 .95em var(--font);cursor:pointer}.pbx-vote.on{background:var(--c)}
+.pbx-pick{margin-top:10px;width:100%}.pbx-del{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:2px solid #1B1630;background:#fff;cursor:pointer}
+.pbx-adds{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1250px;margin:18px auto 0}
+.pbx-add{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid #1B1630;border-radius:18px;padding:8px;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 70%,transparent)}
+.pbx-add input,.pbx-wills input{flex:1;min-width:0;width:100%;box-sizing:border-box;border:2px solid #1B1630;border-radius:12px;padding:10px 12px;font:600 1.05em var(--font);color:#1B1630;background:#fff}
+.pbx-plan{max-width:760px}.pbx-pair{display:flex;align-items:center;gap:10px;font-size:2em}.pbx-pair .pbx-av{width:64px;height:64px;font-size:1.1em}
+.pbx-wills{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;text-align:left}.pbx-wills label{display:grid;gap:6px;border-radius:16px;padding:10px;background:color-mix(in srgb,var(--c) 40%,#fff);border:2px solid #1B1630}
+.pbx .pb-field{margin-top:0}.pbx .pb-mic{background:#fff;border-color:#1B1630}
+@media (max-width:760px){.pbx-split{grid-template-columns:1fr}.pbx-row.L{padding-right:12%}.pbx-row.R{padding-left:12%}
+  .pbx-table{grid-template-columns:1fr}.pbx-said.R{text-align:left;justify-items:start}.pbx-said.R .pbx-saidh{flex-direction:row}.pbx-adds,.pbx-wills{grid-template-columns:1fr}.pbx-bar{grid-template-columns:auto 1fr auto}.pbx-pill{border-radius:20px;padding:8px 14px}.pbx-av{width:42px;height:42px;font-size:1.3em}}
+@media (prefers-reduced-motion:reduce){.pbx,.pbx *{animation:none!important;transition:none!important}}
+
+.pb-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}.pb-names.first{margin:4px 0 6px}.pb-dealh{margin-top:22px}
+.pb-extra{display:grid;gap:6px;margin-top:12px}.pb-extra .pb-lbl{display:block;margin-top:0}.pb-extra small{font-weight:400;color:var(--muted)}.pb-xadd{display:flex;gap:8px}.pb-xadd input{flex:1;min-width:0}
+.pb-xlist{display:flex;flex-wrap:wrap;gap:8px}.pb-xlist span{display:inline-flex;align-items:center;gap:6px;background:var(--sage-soft);border:2px solid var(--pop-line);border-radius:999px;padding:4px 6px 4px 12px;font-weight:600}.pb-xlist button{border:0;background:none;font-size:1.1em;cursor:pointer;color:var(--muted)}
+.pb-also{font:600 13px var(--body,sans-serif);fill:var(--muted);text-anchor:middle}
+.pb-names input{border:2px solid var(--pop-line);border-radius:14px;padding:12px 14px;font:inherit;font-size:1.1em;background:var(--card);color:var(--forest)}
+.pb-field{display:flex;gap:8px;align-items:stretch;flex:1;min-width:0}.pb-field > :first-child{flex:1;min-width:0}
+.pb-mic{flex:none;width:52px;border:2.5px solid var(--pop-line);border-radius:14px;background:var(--card);font-size:1.3em;cursor:pointer}
+.pb-mic.on{background:#FF6B6B;animation:pbmic 1s ease-in-out infinite}@keyframes pbmic{50%{transform:scale(1.08)}}
+@media (max-width:560px){.pb-blocks{grid-template-columns:1fr}}
 .pb-lab{font:700 15px var(--body,sans-serif);fill:var(--forest);text-anchor:middle}
 .pb-yay{font:800 22px var(--display,sans-serif);fill:var(--forest);text-anchor:middle;animation:lvpop .5s both}
 .pb-bridge.done .pb-me,.pb-bridge.done .pb-them{animation:pbhop .6s ease-in-out 3}
@@ -1322,7 +1465,7 @@ body.tone-focus[data-acc=rose]{--acc:#C23A6E;--acc-s:#962653;--acc-p:#FF8FB8}
 .pb-yw{margin-top:16px;background:var(--sage-soft);border-left:6px solid var(--acc-p);border-radius:12px;padding:10px 14px;font-size:.92em}
 .pb-invite{line-height:1.45}
 .pb-invite mark{background:color-mix(in srgb,#FFE14D 50%,var(--card));color:inherit;border-radius:8px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.pb-invite mark.me{background:color-mix(in srgb,var(--acc-p) 50%,var(--card))}.pb-invite mark.them{background:color-mix(in srgb,#7FB2FF 50%,var(--card))}
+.pb-invite mark.me{background:color-mix(in srgb,#FFB020 45%,var(--card))}.pb-invite mark.them{background:color-mix(in srgb,#8EDB3A 45%,var(--card))}
 .pb-add{display:flex;gap:8px;margin:12px 0}
 .pb-add input{flex:1;min-width:0;border:2px solid var(--pop-line);border-radius:14px;padding:12px 14px;font:inherit;background:var(--card);color:var(--forest)}
 .pb-ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -1492,6 +1635,59 @@ body.tone-focus[data-acc=rose]{--acc:#C23A6E;--acc-s:#962653;--acc-p:#FF8FB8}
 .tm-b:hover{transform:translateY(-2px)}.tm-b:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pop-line)}
 .tm-b.main{background:var(--pop-pink);color:#fff}
 @media (max-width:560px){.tm-zone{right:0;top:-2%}}
+/* ===== Airtime ===== */
+body.air-on{overflow:hidden}body.air-on .bf-btn{display:none}
+.airx{position:fixed;inset:0;z-index:74;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px;background:#1E2230;color:#1B1630;font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;animation:pbxin .35s ease both}
+.air-sq{position:relative;border:4px solid #1B1630;border-radius:30px;background:color-mix(in srgb,var(--c) 50%,#fff);display:grid;padding:20px;min-width:0;min-height:0;font-family:var(--font);color:#1B1630;transition:background .2s,transform .12s,box-shadow .12s}
+.air-sq.top{align-content:start}.air-sq.bot{align-content:end}
+.air-sq.top .air-sqin,.air-sq.top .air-join{transform:rotate(180deg)}
+.air-sqin{display:grid;justify-items:center;gap:8px;text-align:center;width:100%}
+.air-sq.top{align-items:start}.air-sq.top .air-sqin{align-self:start}
+.air-sq.off{background:#2A2F40;border-color:#3A4055;place-items:center}
+.air-join{display:grid;justify-items:center;gap:4px;border:3px dashed #8A90A8;border-radius:24px;background:transparent;color:#D4D8E6;font:800 1.4em var(--display);padding:22px 34px;cursor:pointer}.air-join span{font-size:1.8em;line-height:1}
+.air-tick{width:52px;height:52px;border-radius:14px;border:3px solid #1B1630;background:#fff;font:900 1.6em var(--display);cursor:pointer}.air-tick.on{background:#1B1630;color:#fff}
+.air-name{width:min(300px,100%);text-align:center;font:800 1.5em var(--display);border:3px solid #1B1630;border-radius:16px;padding:8px 10px;background:rgba(255,255,255,.9);color:#1B1630;-webkit-user-select:text;user-select:text}
+.air-pal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.air-sw{width:40px;height:40px;border-radius:50%;border:3px solid #1B1630;cursor:pointer}.air-sw.on{box-shadow:0 0 0 4px #fff,0 0 0 7px #1B1630}
+.air-btn{cursor:pointer;touch-action:none;box-shadow:0 10px 0 #0E1018}
+.air-btn.on{background:var(--c);transform:translateY(7px);box-shadow:0 3px 0 #0E1018,0 0 0 8px color-mix(in srgb,var(--c) 45%,transparent),0 0 60px color-mix(in srgb,var(--c) 70%,transparent)}
+.air-btn .air-sqin{pointer-events:none}.air-btn b,.air-sq > .air-sqin > b:first-child{font:800 clamp(1.3em,3vw,2em) var(--display)}
+.air-time{font:800 clamp(2em,6vw,3.8em)/1 var(--display);font-variant-numeric:tabular-nums}.air-btn small{font-weight:700;opacity:.75}
+.air-btn.wob{animation:airwob .5s ease-in-out infinite}@keyframes airwob{25%{rotate:-1deg}75%{rotate:1deg}}
+.air-gq{font-weight:700}.air-gv{font:800 2.4em/1 var(--display)}
+.air-sq input[type=range]{width:min(320px,100%);height:40px;accent-color:#1B1630}
+.air-big{font:800 clamp(2.6em,7vw,4.4em)/1 var(--display)}.air-line{font-weight:600}.air-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.air-ch i{font-style:normal;background:#fff;border:2px solid #1B1630;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.9em}
+.airx.st-reveal{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:14px}
+.air-waffle{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:5px;min-height:0;aspect-ratio:1;width:min(100%,calc(100vh - 110px));align-self:center;justify-self:center}
+.air-waffle i{border-radius:8px;animation:airblk .35s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes airblk{from{opacity:0;transform:scale(.3)}}
+.air-wl{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;background:#fff;border:3px solid #1B1630;border-radius:22px;padding:10px 18px;box-shadow:0 6px 0 #0E1018;animation:pbxpop .5s 1.5s both;white-space:nowrap}
+.air-wl b{font:800 clamp(1.1em,2.6vw,1.6em) var(--display)}.air-wl small{font-weight:600;color:#5A5870;font-size:clamp(.75em,1.4vw,.95em)}.air-wl span{font:800 clamp(2em,6vw,3.6em)/1 var(--display)}
+.air-wl.sm{padding:6px 10px}.air-wl.sm span{font-size:clamp(1.4em,3vw,2em)}.air-wl.sm b{font-size:1em}
+.air-st{border-radius:8px;border:3px dashed #1B1630;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#1B1630) 0 5px,transparent 5px 12px);opacity:.85;animation:airst .4s ease both;pointer-events:none}
+@keyframes airst{from{opacity:0;transform:scale(1.2)}}
+.air-wl{z-index:2}.air-key{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700}.air-key i{width:26px;height:20px;border-radius:5px;border:2px dashed #fff;background:repeating-linear-gradient(135deg,#fff 0 3px,transparent 3px 8px)}
+.air-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.air-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:10px;z-index:2;pointer-events:none}
+.air-centre > *{pointer-events:auto}
+.air-circ{width:clamp(170px,30vmin,260px);aspect-ratio:1;border-radius:50%;border:5px solid #1B1630;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;box-shadow:0 0 0 10px #1E2230,0 10px 0 10px #0E1018;font-family:var(--font)}
+.air-circ.go{background:#fff;color:#1B1630;cursor:pointer;animation:airpulse 2.2s ease-in-out infinite}.air-circ.go b{font:800 clamp(1.4em,3.4vmin,2em)/1.1 var(--display);padding:0 14px}.air-circ.go small{font-weight:600;opacity:.7}
+.air-circ.go:disabled{animation:none;opacity:.6;cursor:default}
+@keyframes airpulse{50%{transform:scale(1.04)}}
+.air-circ.talk{background:#1B1630;color:#fff}.air-clock{font:800 clamp(2em,6vmin,3.2em)/1 var(--display);font-variant-numeric:tabular-nums}.air-clock.late{color:#FFD27A}
+.air-bar{display:flex;width:70%;height:12px;border-radius:99px;overflow:hidden;border:2px solid #fff;background:#3A3F52}.air-bar i{flex:1 1 0;transition:flex-grow .4s}
+.air-fin{border:0;border-radius:999px;background:#fff;color:#1B1630;font:800 1em var(--font);padding:10px 18px;cursor:pointer}.air-fin.arm{background:#FFD27A}
+.air-circ.donut{place-content:normal;place-items:center}.air-circ.donut span{width:60%;height:60%;border-radius:50%;background:#1B1630;color:#fff;display:grid;place-content:center;border:4px solid #1B1630}.air-circ.donut b{font:800 1.6em var(--display)}.air-circ.donut small{opacity:.7}
+.air-circ.donut{animation:pbxpop .6s both}
+.air-under{display:grid;justify-items:center;gap:8px}
+.air-nudge{opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;background:#fff;border-radius:999px;padding:7px 16px;font:800 1.05em var(--display)}.air-nudge.on{opacity:1;transform:scale(1)}
+.air-mini{border:2px solid #fff;background:#1E2230;color:#fff;border-radius:999px;padding:8px 16px;font:700 .95em var(--font);cursor:pointer}.air-mini.solid{background:#fff;color:#1B1630}
+.air-og{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #1B1630;border-radius:999px;padding:6px 10px;font-weight:800}.air-og button{width:40px;height:40px;border-radius:50%;border:2px solid #1B1630;background:#fff;font:800 1.3em var(--display);cursor:pointer}.air-og b{font:800 1.5em var(--display);min-width:1.4em;text-align:center}
+.air-ov{background:#fff;border:3px solid #1B1630;border-radius:999px;padding:6px 14px;font-weight:700}.air-endbtns{display:flex;gap:8px}
+.air-x,.air-pz{position:absolute;z-index:3;border:2px solid #fff;background:#1E2230;color:#fff;border-radius:999px;font:700 .9em var(--font);cursor:pointer;padding:8px 14px}
+.air-x{left:50%;top:14px;transform:translateX(-50%)}.air-pz{left:14px;bottom:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#E5302A;border-color:#E5302A}.air-pz i{width:14px;height:14px;border-radius:3px;background:#fff}
+.airx.paused .air-btn{opacity:.45}
+@media (prefers-reduced-motion:reduce){.airx,.airx *{animation:none!important;transition:none!important}}
+
 /* ===== LUNCH mode ===== */
 .lunch{position:fixed;inset:0;z-index:88;display:grid;place-items:center;overflow:hidden;background:var(--pop-teal);color:#1B1630;animation:luin .9s ease both;text-align:center;
   padding-block:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -1923,7 +2119,7 @@ body.tone-focus .lv-counts{background:var(--forest);color:var(--card)}
   <main id="app"></main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="bf-btn" data-bf-open aria-haspopup="dialog"><span class="bf-dot" aria-hidden="true"></span><span class="bf-label">Panic button</span></button>
+<button class="bf-btn" data-bf-open aria-haspopup="dialog"><span class="bf-dot" aria-hidden="true"></span><span class="bf-label">PAUSE button</span></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -2061,7 +2257,7 @@ function head(title){
   return `<div class="screen-head"><button class="back" data-go="home">${ICONS.home}Home</button><h1>${title}</h1></div>`+(WIP.includes(current)?`<div class="wip-banner"><span>🚧 Under construction. This one still has bits being built, so check it before using it with a student.</span></div>`:'');
 }
 const WIP=['planb','quit'];
-const VIEWS = ['starters','portfolio','resume','leaving','skillcheck','brain','quit','help','planb','attend','emotions','sleep','career'];
+const VIEWS = ['starters','portfolio','resume','leaving','skillcheck','brain','quit','help','planb','attend','emotions','sleep','career','airtime'];
 const TOOL_VIEW = {'Resume builder':'resume','Portfolio flipbook':'portfolio','Leaving school decisions':'leaving','Leaving school decision tree':'leaving','Skill check-in':'skillcheck'};
 
 const ICON_PREV='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
@@ -2591,7 +2787,7 @@ const PN_TRAPS=[
   ["All my fault","\"This is all on me.\"","What else played a part? Who else, what else?"],
   ["Only seeing the bad","\"Nothing went right.\"","What went okay that I'm skipping over?"]];
 let pnNext='', pnCheck='', pnFing=[], pnLvl=5, pnStart=null, pnEnd=null, pnKnotRaf=0, pnSense=0, pnNoHold=false, pnOwn='', pnAt='stop', pnHist=[], pnTimers=[], pnLook=0, pnSyms=[], pnRound=1, pnMode='body', pnT={feel:null,fact:null,week:null,circle:null,traps:[]};
-function bfButton(){ return `<button class="bf-btn" data-bf-open aria-haspopup="dialog"><span class="bf-dot" aria-hidden="true"></span><span class="bf-label">Panic button</span></button>`; }
+function bfButton(){ return `<button class="bf-btn" data-bf-open aria-haspopup="dialog"><span class="bf-dot" aria-hidden="true"></span><span class="bf-label">PAUSE button</span></button>`; }
 function pnDelta(){ if(pnStart==null||pnEnd==null) return ''; const a=Math.round(pnStart), b=Math.round(pnEnd); return b<a?`You went from ${a} to ${b}. `:b===a?`Still at ${a}. `:`You went from ${a} up to ${b}. `; }
 function pnClear(){ cancelAnimationFrame(pnKnotRaf); pnKnotRaf=0; cancelAnimationFrame(pnFxRaf); pnFxRaf=0; pnTimers.forEach(t=>{clearTimeout(t);clearInterval(t)}); pnTimers=[]; }
 function pnLinesHTML(list){ return `<ul class="pn-lines">${list.map(h=>`<li><div><b>${esc(h.n)}</b><small>${esc(h.w)}</small></div><span>${h.p}</span></li>`).join('')}</ul>`; }
@@ -2739,7 +2935,7 @@ function pnBody(){
 }
 function pnOverlay(first){
   const f=PN_FLOW[pnMode], i=f.indexOf(pnAt), label=pnMode==='talk'?'Talk it through':'Calm my body';
-  return `<div class="pn${first?' pn-first':''}" id="bf" role="dialog" aria-modal="true" aria-label="Panic button">
+  return `<div class="pn${first?' pn-first':''}" id="bf" role="dialog" aria-modal="true" aria-label="Pause button">
     <div class="pn-top"><span class="pn-step">${i>=0?`${label} · ${i+1} of ${f.length}${pnRound>1&&pnMode==='body'?' · round '+pnRound:''}`:''}</span>
       <div class="pn-top-r">${pnAt!=='stop'&&pnAt!=='danger'?`<button class="pn-ghost red" data-pn-to="danger">Someone's in danger</button>`:''}${pnHist.length?`<button class="pn-ghost" data-pn-back>Back</button>`:''}<button class="pn-ghost" data-bf-close aria-label="Exit">Exit ✕</button></div></div>
     <div class="pn-stage"><div class="pn-body">${pnBody()}</div></div>
@@ -2902,8 +3098,19 @@ function pnBreathe(max){
     ring.className='pn-flower in'; pnCountWord(w,'In',4);
     const out=()=>{ ring.className='pn-flower out'; pnCountWord(w,'Out',4); pnTimers.push(setTimeout(()=>{ r++; cycle(); },4000)); };
     pnTimers.push(setTimeout(()=>{ if(pnNoHold) return out(); ring.className='pn-flower hold'; pnCountWord(w,'Hold',3); pnTimers.push(setTimeout(out,3000)); },4000)); };
-  requestAnimationFrame(()=>requestAnimationFrame(cycle));
+  requestAnimationFrame(()=>requestAnimationFrame(cycle)); pnPetals(ring);
 }
+/* grows and shrinks the petals frame by frame (SVG transform attributes), so it still breathes on smartboards and older browsers */
+function pnPetals(ring){ const L=[...ring.querySelectorAll('.l')], ROT=[40,-30,50,-45,0], DEL=[0,200,400,600,0], ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let ph='', t0=0, from=[];
+  const val=()=>L.map(g=>+(g.dataset.v||0));
+  const tick=now=>{ if(!document.body.contains(ring)) return;
+    const c=ring.classList.contains('in')?'in':ring.classList.contains('hold')?'hold':'out';
+    if(c!==ph){ ph=c; t0=now; from=val(); }
+    L.forEach((g,i)=>{ const goal=ph==='out'?0:1, k=ph==='hold'?1:ease(Math.min(1,Math.max(0,(now-t0-DEL[i])/(4000-DEL[i])))), v=from[i]+(goal-from[i])*k;
+      g.dataset.v=v; g.setAttribute('transform',`scale(${(.12+.88*v).toFixed(4)}) rotate(${(ROT[i]*v).toFixed(2)})`); g.style.opacity=(.15+.85*v).toFixed(3); });
+    requestAnimationFrame(tick); };
+  L.forEach(g=>{ g.dataset.v=0; g.setAttribute('transform','scale(.12)'); }); requestAnimationFrame(tick); }
 function pnGo(to,mode){
   pnHist.push([pnAt,pnMode]);
   if(mode){ if(mode==='body'&&pnAt==='again'&&pnMode==='body') pnRound++; else if(mode!==pnMode||to==='feet'&&pnAt!=='again') pnRound=1; pnMode=mode; }
@@ -3892,7 +4099,7 @@ const Q_TRIG={
  "With mates who use":["Tell them I'm cutting back","Have an excuse ready","Hang out somewhere else","Bring a mate who's got my back"],
  "At parties":["Plan how I'll say no","Hold a drink that isn't alcohol","Leave at a set time","Go with someone who supports me"],
  "To get to sleep":["Screens off earlier","Shower or music before bed","Same bedtime every night","Talk to a doctor about sleep"],
- "When I'm down or angry":["Talk to someone I trust","Move my body","Use the Panic button","Get outside"],
+ "When I'm down or angry":["Talk to someone I trust","Move my body","Use the PAUSE button","Get outside"],
  "Same time or place each day":["Change my routine","Plan something else for that time","Avoid the spot I usually use","Snack and water instead"],
  "When I wake up with cravings":["Wait it out for 10 minutes","Brush my teeth and have water","Get up and moving straight away","Use the 4 Ds"]
 };
@@ -4185,136 +4392,241 @@ function rfClick(e){
 }
 addEventListener('resize',()=>{ if(current==='help') rfLayout(false); });
 
-/* ---------- Plan B: solve it together. Based on Collaborative & Proactive Solutions. Nothing is saved. ---------- */
-const PB_TOPICS=["School work","A teacher","A mate","Family","Phone or screen rules","Getting to school","Being in class","Something else"];
-const PB_ASK=[
- {q:"What's hard about it?",h:["It's boring","It's too hard","I don't get it","People are watching","Someone's annoying me","I don't know"]},
- {q:"When does it happen most?",h:["Mornings","After lunch","In one class","At home","Online","I don't know"]},
- {q:"What's going on for you right then?",h:["I'm tired","I'm stressed","I'm hungry","I'm worried about something","I feel left out","I don't know"]},
- {q:"What would make it easier?",h:["More time","Help to start","A break","Doing it differently","Someone to talk to","I don't know"]}
-];
-const PB_WHO=["A teacher","Mum, Dad or a carer","A mate","A coach or boss","My teacher/youth worker"];
-const PB_THEIRS=["Keeping you safe","Your learning","Being fair to everyone","Your health","Respect","You not getting in trouble","Being on time","Money","Other people's feelings"];
+/* ---------- Plan B: solve it together. Collaborative & Proactive Solutions (Dr Ross Greene) + a Gottman-style "say it back".
+   Set-up page (problem, who's here, the deal), then a full-screen split conversation that blends the two colours as you meet in the middle. Nothing is saved. ---------- */
+const PB_DRILL_PDF='https://livesinthebalance.org/wp-content/uploads/2021/06/DrillingCheat2020.pdf';
+const PB_DRILL=[["Reflect and clarify",'"How so?" · "Tell me more." · "I don\'t quite get it."'],["Who, what, where, when",'"Who\'s around when it happens?" · "Where does it happen?"'],["Some times, not others",'"It goes okay in ___. What\'s different about ___?"'],["Thoughts, not feelings",'"What are you thinking when that happens?"'],["Break it into parts",'"Is it starting, getting it, remembering or finishing?"'],["What I noticed (go gently)",'"I noticed ___. What do you think was going on?"'],["Set aside, ask for more",'"We\'ve got ___ and ___. Anything else that makes it hard?"'],["Sum up, ask for more",'"So far I\'ve heard ___. Is there anything else?"']];
+const PB_DEAL=[["🧩","I'm not in trouble. We're working on the problem, not on me."],["⏸️","I can take a break any time."],["🤷","\"I don't know\" is an okay answer."],["🤝","We want a plan that works for both of us."]];
+const PB_COLS=[["Pink","#FF9EC4"],["Blue","#86B8FF"],["Purple","#B9A2FF"],["Green","#8FDC7C"],["Orange","#FFB565"],["Teal","#63D6C8"],["Yellow","#FFE36E"],["Red","#FF8080"],["Grey","#B8BEC8"]];
+const PB_EMO=["😎","🦊","🐻","🐯","🦁","🐸","🐙","🦄","🐢","🦈","🐶","🐱","🌟","⚡","🔥","🌊","🎧","⚽","🎮","🛹","🌻","👑","🍕","🚀"];
+const PB_RULES=["Don't talk too much","Don't get me in trouble","Don't bring up old stuff","No lecturing","Let me answer","Keep it short"];
+const PB_WHY=[["🤝","Conflict is normal","It happens in every relationship. Mates, family, work."],["🔭","There's another angle","Hearing someone out doesn't mean you're wrong. Two things can be true."],["🧱","Both sides make it stick","When everyone's heard, the plan actually works."],["💪","It's a life skill","Listening when it's hard is something mates, partners and bosses notice."]];
 const PB_CHECK=["Tomorrow","End of the week","Next week","In two weeks"];
-const PB_STEPS=["Ready?","What's going on","My side","Their side","Ideas","Our plan"];
-const PB={step:0, temp:3, paused:false, topic:-1, prob:'', ans:['','','',''], hint:[[],[],[],[]], who:-1, theirs:[], theirOwn:'', ideas:[], pick:-1, iWill:'', theyWill:'', check:'', name:'', by:''};
-function pbReset(){ Object.assign(PB,{step:0, temp:3, paused:false, topic:-1, prob:'', ans:['','','',''], hint:[[],[],[],[]], who:-1, theirs:[], theirOwn:'', ideas:[], pick:-1, iWill:'', theyWill:'', check:'', name:'', by:''}); }
-const pbWho=()=>PB.who>=0?PB_WHO[PB.who].replace(/^A /,'the ').replace(/^My /,'your ').replace(/^Mum, Dad or a carer$/,'your family'):'them';
-const pbMine=()=>[...PB.hint.flat(),...PB.ans.map(a=>a.trim())].filter(x=>x&&x!=="I don't know");
-const pbTheirs=()=>[...PB.theirs.map(i=>PB_THEIRS[i]),PB.theirOwn.trim()].filter(Boolean);
-const pbProblem=()=>PB.prob.trim()||(PB.topic>=0?PB_TOPICS[PB.topic].toLowerCase():'this');
-const lc1=t=>/^I\b|^I'/.test(t)?t:t[0].toLowerCase()+t.slice(1);
-const pbGood=i=>{ const d=PB.ideas[i]; return d&&d.me&&d.them&&d.can; };
-function pbPlanks(){ let n=0; if(PB.step>=1) n+=1; if(PB.topic>=0||PB.prob.trim()) n+=1; n+=Math.min(3,pbMine().length); if(PB.who>=0) n+=1; n+=Math.min(2,pbTheirs().length); n+=Math.min(2,PB.ideas.length); if(PB.ideas.some((_,i)=>pbGood(i))) n+=1; if(PB.pick>=0) n+=1; return Math.min(12,n); }
-function pbBridgeSVG(){
-  const P=pbPlanks(), done=P>=12, planks=[...Array(12)].map((_,i)=>{ const x=170+i*30, y=96+Math.sin(i/11*Math.PI)*14, on=i<P; return `<rect x="${x}" y="${y.toFixed(1)}" width="24" height="12" rx="3" class="pb-plank${on?' on':''}" style="transition-delay:${on?i*40:0}ms"/>`; }).join('');
-  return `<svg viewBox="0 0 700 170" class="pb-bridge${done?' done':''}" aria-label="The bridge is ${Math.round(P/12*100)}% built">
-    <path d="M0 170 L0 92 Q60 84 120 94 L165 100 L165 170z" class="pb-cliff l"/><path d="M700 170 L700 92 Q640 84 580 94 L535 100 L535 170z" class="pb-cliff r"/>
-    <path d="M165 98 Q350 136 535 98" class="pb-rope"/>${planks}
-    <circle cx="96" cy="70" r="16" class="pb-me"/><path d="M80 92 q16 -26 32 0" class="pb-me"/><text x="96" y="140" class="pb-lab">You</text>
-    <circle cx="604" cy="70" r="16" class="pb-them"/><path d="M588 92 q16 -26 32 0" class="pb-them"/><text x="604" y="140" class="pb-lab">${esc(PB.who>=0?PB_WHO[PB.who].replace('My teacher/youth worker','Teacher/youth worker'):'Them')}</text>
-    ${done?'<text x="350" y="60" class="pb-yay">You met in the middle!</text>':''}</svg>`;
+const PB_START={impact:["It makes me feel...","It's affecting my...","Other people..."],impactR:["I've noticed it's affecting...","It means that...","Other people..."],issueL:["It's hard when...","I don't like it when...","I get stuck when..."],issueR:["I'm worried that...","I've noticed...","I care about..."],back:["So you're saying...","It sounds like...","What I'm hearing is..."],fix:["Not quite, it's more...","What I mean is..."]};
+const PB_FRESH=()=>({prob:'', by:'', extra:[], deal:[], temp:3, open:false, stage:'setup', paused:false, drill:false,
+  P:{L:{name:'',col:0,emo:'😎'},R:{name:'',col:1,emo:'🌻'}}, msgs:[], turn:{who:'L',k:'issue'}, hist:[], rules:[], ideas:[], pick:-1, will:{L:'',R:''}, check:'', drawn:0});
+const PB=PB_FRESH();
+function pbReset(){ Object.assign(PB,PB_FRESH()); pbClose(); }
+const pbN=w=>(PB.P[w].name.trim()||(w==='L'?'Young person':'Adult')).slice(0,20);
+const pbC=w=>PB_COLS[PB.P[w].col][1];
+const pbOther=w=>w==='L'?'R':'L';
+const pbProblem=()=>PB.prob.trim()||'this';
+const pbSaid=w=>PB.msgs.filter(m=>m.who===w&&(m.k==='issue'||m.k==='fix'||m.k==='impact')).map(m=>(m.k==='impact'?'🌊 ':'')+m.t);
+const pbReady=()=>!!PB.prob.trim()&&PB.deal.length===PB_DEAL.length;
+
+/* talk instead of type: the browser's speech-to-text where it exists */
+const PB_SR=window.SpeechRecognition||window.webkitSpeechRecognition; let pbRec=null, pbRecKey='';
+function pbField(inner,key){ return PB_SR?`<div class="pb-field">${inner}<button type="button" class="pb-mic${pbRecKey===key?' on':''}" data-pb-mic="${key}" aria-label="Talk instead of type" title="Talk instead of type">🎤</button></div>`:inner; }
+function pbMic(key){
+  if(pbRec){ pbRec.stop(); if(pbRecKey===key) return; }
+  const el=()=>document.querySelector(`[data-pb-in="${key}"]`); let base=(el()?.value||'').trim();
+  try{ pbRec=new PB_SR(); }catch(e){ toast("Talk-to-type isn't working on this device."); return; }
+  pbRec.lang='en-AU'; pbRec.interimResults=true; pbRec.continuous=false; pbRecKey=key;
+  document.querySelectorAll('.pb-mic').forEach(b=>b.classList.toggle('on',b.dataset.pbMic===key));
+  pbRec.onresult=ev=>{ const t=[...ev.results].map(r=>r[0].transcript).join(''); const f=el(); if(!f) return; f.value=(base?base+' ':'')+t; f.dispatchEvent(new Event('input',{bubbles:true})); };
+  pbRec.onerror=ev=>{ if(ev.error==='not-allowed'||ev.error==='service-not-allowed') toast("The microphone is blocked here. Typing still works."); };
+  pbRec.onend=()=>{ pbRec=null; pbRecKey=''; document.querySelectorAll('.pb-mic.on').forEach(b=>b.classList.remove('on')); };
+  try{ pbRec.start(); }catch(e){ pbRec=null; pbRecKey=''; }
 }
-function pbStepHTML(){
-  const s=PB.step, nav=(ok=true,label='Next')=>`<div class="qt-nav">${s?'<button class="ghost" data-pb="back">Back</button>':'<span></span>'}<button class="cta" data-pb="next"${ok?'':' disabled'}>${label}</button></div>`;
-  if(s===0) return `<span class="eyebrow">Before we start</span><h2 class="qt-q">This is about solving a problem together</h2>
-    <ul class="pb-rules"><li><b>You're not in trouble.</b> We're working on a problem, not on you.</li><li><b>You can take a break any time.</b> Just hit pause.</li><li><b>"I don't know" is a good answer.</b> We'll work it out.</li><li><b>We're looking for a plan that works for everyone,</b> including you.</li></ul>
-    <h3 class="pb-h">How fired up are you right now?</h3>
-    <div class="qt-ruler"><input type="range" min="0" max="10" value="${PB.temp}" class="pb-temp" aria-label="How fired up, 0 to 10"><div class="pb-tl"><span>Calm</span><span>A bit wound up</span><span>Really fired up</span></div></div>
-    <div id="pbTemp">${pbTempHTML()}</div>`;
-  if(s===1){ const us=PB.by==='us', them=PB.by==='them';
-    return `<span class="eyebrow">Step 1</span><h2 class="qt-q">What's the problem we're solving?</h2>
-    <div class="pb-by"><button class="pb-bybtn${us?' on':''}" data-pb-by="us"><b>We're bringing it up</b><span>The adult has noticed something</span></button><button class="pb-bybtn${them?' on':''}" data-pb-by="them"><b>You brought it to us</b><span>The young person wants to sort something</span></button></div>
-    ${PB.by?`<label class="pb-lbl pb-write">${us?"Let's write it down together":"Tell us what's going on. We'll write it together"}
-      <textarea class="pb-ta" data-pb-in="prob" rows="3" autocomplete="off" placeholder="${us?"I've noticed it's been hard to... (e.g. get to first period on time)":"What's been hard? (e.g. getting started on maths)"}">${esc(PB.prob)}</textarea></label>
-    <p class="pb-tip">${us?`Start with <b>"I've noticed…"</b> and keep it about what's hard, not what they did wrong. "Getting started on maths" works better than "being lazy in maths". One thing at a time.`:`Just listen and type it in their words. You can tidy it up together after. One thing at a time.`}</p>
-    <details class="pb-stuck"${PB.topic>=0?' open':''}><summary>Stuck for words? Pick a starting point</summary>${qtChips(PB_TOPICS,PB.topic,'data-pb-topic',false)}</details>`:''}`+nav(!!PB.by&&(PB.topic>=0||!!PB.prob.trim())); }
-  if(s===2) return `<span class="eyebrow">Step 2 · My side</span><h2 class="qt-q">What's going on for you with ${esc(pbProblem().length>55?'this':pbProblem())}?</h2>${pbProblem().length>55?`<p class="pb-quote">"${esc(pbProblem())}"</p>`:''}<p class="qt-sub">Answer the ones you want. Tap the ideas or write your own.</p>
-    <div class="pb-asks">${PB_ASK.map((a,i)=>`<div class="pb-ask"><h3>${a.q}</h3><div class="qt-chips">${a.h.map(h=>`<button class="qt-chip sm${PB.hint[i].includes(h)?' on':''}" data-pb-hint="${i}|${esc(h)}">${esc(h)}</button>`).join('')}</div><input type="text" class="qt-own" data-pb-in="ans|${i}" value="${esc(PB.ans[i])}" autocomplete="off" placeholder="In my words..."></div>`).join('')}</div>
-    <div class="pb-yw"><b>For the adult:</b> just listen and get curious. Try "How so?" or "Tell me more about that." No solutions yet.</div>`+nav(true,pbMine().length?'Next':'Skip for now');
-  if(s===3) return `<span class="eyebrow">Step 3 · Their side</span><h2 class="qt-q">Who else is part of this?</h2>${qtChips(PB_WHO,PB.who,'data-pb-who',false)}
-    <h3 class="pb-h">What might ${esc(pbWho())} be worried about?</h3><p class="qt-sub">Not what they want you to do, but what they're worried about. Pick what fits.</p>
-    ${qtChips(PB_THEIRS,PB.theirs,'data-pb-their',true)}<input type="text" class="qt-own" data-pb-in="theirOwn" value="${esc(PB.theirOwn)}" autocomplete="off" placeholder="Something else they're worried about...">
-    <div class="pb-yw"><b>For the adult:</b> share your worry as a concern, not a solution. "I'm worried you're missing the start of the lesson" beats "You need to be on time".</div>`+nav(true);
-  if(s===4){ const mine=pbMine(), th=pbTheirs();
-    return `<span class="eyebrow">Step 4 · Ideas that work for both</span>
-    <h2 class="qt-q pb-invite">How can we sort out <mark>${esc(pbProblem())}</mark>, so that <mark class="me">${esc(mine.slice(0,2).map(lc1).join(' and ')||'your side is heard')}</mark>, and <mark class="them">${esc(th.slice(0,2).map(lc1).join(' and ')||"their worry is covered")}</mark>?</h2>
-    <p class="qt-sub">Throw ideas in, even silly ones. Then check each one: does it work for you, does it work for them, and can you actually do it?</p>
-    <form class="pb-add" data-pb-form><input type="text" id="pbIdea" autocomplete="off" placeholder="An idea..." aria-label="Add an idea"><button class="cta" type="submit">Add idea</button></form>
-    <div class="pb-ideas">${PB.ideas.map((d,i)=>`<div class="pb-idea${pbGood(i)?' good':''}${PB.pick===i?' picked':''}${d.fresh?' new':''}"><p>${esc(d.t)}</p>
-      <div class="pb-checks">${[['me','Works for me'],['them',`Works for ${pbWho()}`],['can','We can actually do it']].map(([k,l])=>`<button class="pb-ck${d[k]?' on':''}" data-pb-ck="${i}|${k}" aria-pressed="${!!d[k]}">${d[k]?'✓':'○'} ${esc(l)}</button>`).join('')}</div>
-      ${pbGood(i)?`<button class="cta pb-pick" data-pb-pick="${i}">${PB.pick===i?'✓ This is our plan':'Choose this one'}</button>`:''}<button class="pb-del" data-pb-del="${i}" aria-label="Remove idea">×</button></div>`).join('')||'<p class="pb-empty">No ideas yet. First idea is always the hardest!</p>'}</div>`+nav(PB.pick>=0,'Make our plan'); }
-  if(s===5){ const d=PB.ideas[PB.pick];
-    return `<span class="eyebrow">Step 5 · Our plan</span><h2 class="qt-q">Our plan: ${esc(d?d.t:'')}</h2>
-    <div class="pb-plan"><label class="pb-lbl">I will...<input type="text" class="qt-own" data-pb-in="iWill" value="${esc(PB.iWill)}" autocomplete="off" placeholder="My part"></label>
-    <label class="pb-lbl">${esc(pbWho()[0].toUpperCase()+pbWho().slice(1))} will...<input type="text" class="qt-own" data-pb-in="theyWill" value="${esc(PB.theyWill)}" autocomplete="off" placeholder="Their part"></label></div>
-    <h3 class="pb-h">We'll check in on how it's going...</h3>${qtChips(PB_CHECK,PB_CHECK.indexOf(PB.check),'data-pb-check',false)}
-    <div class="pb-yw"><b>If it doesn't work:</b> no drama. That just means we learned something. We come back and do Plan B again.</div>
-    <label class="pb-lbl pb-name">Name on the plan (optional)<input type="text" data-pb-in="name" value="${esc(PB.name)}" autocomplete="off" placeholder="First name or leave blank"></label>
-    <div class="qt-finish"><button class="cta" data-pb="pdf">Download our plan (PDF)</button><button class="ghost" data-pb="clear">Clear everything</button><button class="ghost" data-pb="back">Back</button></div>
-    <p class="qt-note">Nothing here is saved. If you download the PDF on a shared computer, delete it from Downloads when you're done.</p>`; }
-}
-function pbTempHTML(){ const t=PB.temp;
-  if(t>=7) return `<div class="pb-cool"><b>Let's cool down first. Our brains can't problem-solve when they're this fired up.</b> That's just how brains work. Pick one:
-    <div class="qt-chips"><button class="qt-chip" data-bf-open="breathe2">Breathe it out</button><button class="qt-chip" data-pb="pause">Take a break and come back</button><button class="qt-chip" data-pb="next">I'm okay to keep going</button></div></div>`;
-  return `<p class="qt-readout">${t<=3?"Calm enough to talk. Nice.":"A bit wound up is okay. We can take it slow."}</p><div class="qt-nav"><span></span><button class="cta" data-pb="next">I'm ready</button></div>`;
-}
+
+/* ===== The set-up page: the problem, who's here, the deal ===== */
 function planbHTML(){
+  const us=PB.by==='us', started=PB.msgs.length||PB.stage!=='setup';
   return head("Plan B") + `<div class="pb">
-    <div class="pb-top"><div class="pb-steps" aria-label="Step ${PB.step+1} of 6">${PB_STEPS.map((n,i)=>`<span class="${i<PB.step?'done':i===PB.step?'now':''}"><i>${i<PB.step?'✓':i+1}</i>${n}</span>`).join('')}</div>
-      <button class="pb-pause" data-pb="pause">❚❚ I need a break</button></div>
-    ${pbBridgeSVG()}
-    <div class="qt-body pb-body">${PB.paused?`<div class="pb-paused"><h2 class="qt-q">Paused. Take as long as you need.</h2><p>Everything stays right here until you come back, or until you close the page.</p>
-      <div class="qt-chips"><button class="qt-chip" data-bf-open="breathe2">Breathe with me</button><button class="qt-chip" data-pb="resume">I'm ready to keep going</button><button class="qt-chip" data-pb-stop data-go="home">Stop for today (clears it)</button></div></div>`:pbStepHTML()}</div>
-    <p class="pb-credit">Based on Collaborative &amp; Proactive Solutions (Plan B) by Dr Ross Greene.</p></div>`;
+    <a class="pb-prep" href="${PB_DRILL_PDF}" target="_blank" rel="noopener"><span>📄</span><b>Before you start: the drilling cheat sheet</b><small>PDF from Lives in the Balance ↗</small></a>
+    <section class="pb-card"><h2 class="qt-q">The problem</h2>
+      <div class="pb-by"><button class="pb-bybtn${us?' on':''}" data-pb-by="us"><b>We brought it up</b></button><button class="pb-bybtn${PB.by==='them'?' on':''}" data-pb-by="them"><b>You brought it to us</b></button></div>
+      ${pbField(`<textarea class="pb-ta" data-pb-in="prob" rows="2" autocomplete="off" placeholder="${us?"I've noticed it's been hard to...":"What's been hard?"}">${esc(PB.prob)}</textarea>`,'prob')}</section>
+    <section class="pb-card"><h2 class="qt-q">Who's here?</h2><p class="qt-sub">You'll each add your name, colour and emoji when the screen opens up. Add anyone else who's here for support.</p>
+      <div class="pb-xadd"><input type="text" id="pbExtra" autocomplete="off" placeholder="e.g. Jo, support worker" aria-label="Add a support person"><button class="ghost" type="button" data-pb="xadd">Add</button></div>
+      ${PB.extra.length?`<div class="pb-xlist">${PB.extra.map((n,i)=>`<span>${esc(n)}<button data-pb-xdel="${i}" aria-label="Remove ${esc(n)}">×</button></span>`).join('')}</div>`:''}</section>
+    <section class="pb-card"><h2 class="qt-q">Our deal</h2><p class="qt-sub">Tick each one as we go.</p>
+      <div class="pb-deal">${PB_DEAL.map(([e,t],i)=>`<button class="pb-dl${PB.deal.includes(i)?' on':''}" data-pb-deal="${i}" aria-pressed="${PB.deal.includes(i)}"><i>${PB.deal.includes(i)?'✓':''}</i><span class="pb-dle">${e}</span>${esc(t)}</button>`).join('')}</div>
+      <h3 class="pb-h">How fired up are you?</h3>
+      <div class="qt-ruler"><input type="range" min="0" max="10" value="${PB.temp}" class="pb-temp" aria-label="How fired up, 0 to 10"><div class="pb-tl"><span>Calm</span><span>Wound up</span><span>Fired up</span></div></div>
+      <div id="pbTemp">${pbTempHTML()}</div></section>
+    <div class="pb-go"><button class="cta pb-start" data-pb="open"${pbReady()?'':' disabled'}>${started?'Back into Plan B →':'Start Plan B →'}</button>
+      ${started?'<button class="ghost" data-pb="clear">Start over</button>':''}
+      ${pbReady()?'':`<p class="qt-note">${!PB.prob.trim()?'Write the problem first.':'Tick the deal first.'}</p>`}</div>
+    <p class="pb-credit">Based on Collaborative &amp; Proactive Solutions (Dr Ross Greene) and Lives in the Balance's drilling strategies, with a Gottman-style "say it back". Nothing is saved.</p></div>`;
 }
+function pbTempHTML(){ return PB.temp>=7?`<div class="pb-cool"><b>Too fired up to solve stuff right now. That's normal.</b>
+    <div class="qt-chips"><button class="qt-chip" data-bf-open="breathe2">Breathe it out</button></div></div>`:''; }
 function pbRender(keep){ const y=scrollY; app.innerHTML=planbHTML(); if(keep) window.scrollTo({top:y}); }
+
+/* ===== Full screen ===== */
+function pbBlend(){
+  if(PB.stage==='setup') return 0; if(PB.stage==='plan') return 1;
+  if(PB.stage==='ideas') return Math.min(.85,.5+.12*PB.ideas.filter(d=>d.L&&d.R).length);
+  return Math.min(.45,.06+.06*PB.msgs.filter(m=>m.k==='ok').length+.12*PB.msgs.filter(m=>m.k==='heard').length); }
+function pbOpen(){ PB.open=true; document.body.classList.add('pbx-on'); pbx(); }
+function pbClose(){ PB.open=false; document.body.classList.remove('pbx-on'); document.getElementById('pbx')?.remove(); if(current==='planb') pbRender(); }
+function pbx(){
+  let el=document.getElementById('pbx'); if(!PB.open){ el?.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='pbx'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Plan B'); document.body.appendChild(el); }
+  el.className='pbx'; el.style.setProperty('--ca',pbC('L')); el.style.setProperty('--cb',pbC('R'));
+  requestAnimationFrame(()=>el.style.setProperty('--bl',pbBlend()));
+  const st=el.querySelector('.pbx-scroll')?.scrollTop||0;
+  el.innerHTML=`<div class="pbx-bar"><button class="pbx-x" data-pb="close" aria-label="Close full screen">✕</button>
+      <div class="pbx-pill"><small>The problem</small>${esc(pbProblem())}</div>
+      <button class="pbx-break" data-pb="pause">❚❚ Break</button></div>
+    ${PB.extra.length?`<div class="pbx-also">Also here: ${esc(PB.extra.join(', '))}</div>`:''}
+    <div class="pbx-scroll">${PB.paused?pbxPaused():PB.stage==='setup'?pbxSetup():PB.stage==='talk'?pbxTalk():PB.stage==='ideas'?pbxIdeas():pbxPlan()}</div>`;
+  const sc=el.querySelector('.pbx-scroll');
+  if(PB.stage==='talk'&&!PB.paused){ requestAnimationFrame(()=>{ pbThreads(); const hc=el.querySelector('.pbx-heard'); if(hc) sc.scrollTo({top:Math.max(0,hc.offsetTop-20),behavior:calm()?'auto':'smooth'}); else sc.scrollTo({top:sc.scrollHeight,behavior:calm()?'auto':'smooth'}); setTimeout(()=>el.querySelector('.pbx-compose textarea')?.focus({preventScroll:true}),350); }); }
+  else sc.scrollTop=PB.stage==='setup'?st:0;
+}
+function pbxPaused(){ return `<div class="pbx-center pbx-mid"><div class="pbx-card"><div class="pbx-big">⏸️</div><h2>Paused. Take your time.</h2>
+  <div class="qt-chips"><button class="qt-chip" data-bf-open="breathe2">Breathe with me</button><button class="qt-chip" data-pb="resume">Keep going</button></div></div></div>`; }
+function pbxSide(w){ const p=PB.P[w];
+  return `<div class="pbx-half ${w}"><span class="pbx-role">${w==='L'?'Young person':'Adult'}</span><div class="pbx-me">${p.emo}</div>
+    <input type="text" class="pbx-name" data-pb-in="name|${w}" value="${esc(p.name)}" autocomplete="off" placeholder="Name" aria-label="${w==='L'?'Young person':'Adult'} name">
+    <div class="pbx-lab">My colour</div><div class="pbx-cols">${PB_COLS.map(([n,c],i)=>`<button class="pbx-col${p.col===i?' on':''}" style="background:${c}" data-pb-col="${w}|${i}" aria-label="${n}"></button>`).join('')}</div>
+    <div class="pbx-lab">My emoji</div><div class="pbx-emos">${PB_EMO.map(e=>`<button class="pbx-emo${p.emo===e?' on':''}" data-pb-emo="${w}|${e}">${e}</button>`).join('')}</div></div>`; }
+function pbxSetup(){ return `<div class="pbx-split">${pbxSide('L')}${pbxSide('R')}</div>
+  <div class="pbx-center"><button class="cta pbx-go" data-pb="talk">Let's talk →</button></div>`; }
+function pbAv(w){ return `<span class="pbx-av" style="background:${pbC(w)}">${PB.P[w].emo}</span>`; }
+function pbBubble(m,i){
+  if(m.k==='heard') return `<div class="pbx-row C"><div class="pbx-note">💛 ${esc(m.t)}</div></div>`;
+  const tag={back:'🔁 What I heard',fix:'💬 What I actually mean',rules:'🛑 Before I listen, please',impact:'🌊 The impact'}[m.k]||'';
+  if(m.k==='ok'||m.k==='nq') return `<div class="pbx-row ${m.who}"><div class="pbx-tick" data-th="${i}">${m.k==='ok'?'✓ That\'s it':'✗ Not quite'}</div></div>`;
+  return `<div class="pbx-row ${m.who}"><div class="pbx-b" data-th="${i}" style="--c:${pbC(m.who)}">${pbAv(m.who)}<div><b class="pbx-who">${esc(pbN(m.who))}${tag?` · <span>${tag}</span>`:''}</b><p>${esc(m.t)}</p></div></div></div>`; }
+function pbPrompt(){ const t=PB.turn, w=t.who, o=pbOther(w), again=t.again;
+  return ({issue:w==='L'?(again?'What else?':"What's hard about it for me?"):(again?'What else worries me?':"What's my concern?"),
+    back:t.of?`${pbN(t.of)} said that. What I'm hearing is...`:'', check:`Did ${pbN(o)} get it right?`, fix:'What I actually mean is...', more:'Anything else?', impact:w==='L'?'How is this affecting me, or other people?':`How is this affecting ${pbN('L')}, me, or other people?`, rules:`Before I listen to ${pbN('R')}, please...`})[t.k]; }
+function pbCompose(){ const t=PB.turn, w=t.who;
+  if(t.k==='heard'){ const two=t.n===2;
+    return `<div class="pbx-row C"><div class="pbx-card pbx-heard"><div class="pbx-big">💛</div>
+      <h2>${two?'You\'ve both been heard.':`${esc(pbN('L'))}, you've been heard.`}</h2><p>Thank you so much.</p>
+      <p class="pbx-strong">${two?'Now: how do we deal with this?':"Now it's time to hear another angle."}</p>
+      ${two?'':`<div class="pb-car" id="pbCar">${PB_WHY.map(([e,h,d])=>`<div class="pb-slide"><span>${e}</span><b>${h}</b><p>${d}</p></div>`).join('')}</div><div class="pb-carnav"><button class="ghost" data-pb-car="-1" aria-label="Previous">←</button><button class="ghost" data-pb-car="1" aria-label="Next">→</button></div>`}
+      <button class="cta" data-pb-act="heard">${two?"Let's find ideas →":'Next →'}</button></div></div>`; }
+  const btns=t.k==='check'?`<div class="pbx-btns"><button class="cta" data-pb-act="ok">✓ That's it</button><button class="ghost" data-pb-act="nq">Not quite</button></div>`
+    :t.k==='more'?`<div class="pbx-btns"><button class="cta" data-pb-act="more">Yes, there's more</button><button class="ghost" data-pb-act="done">No, that's it</button></div>`:'';
+  const starters=t.k==='impact'?PB_START[w==='L'?'impact':'impactR']:t.k==='issue'?PB_START[w==='L'?'issueL':'issueR']:t.k==='back'?PB_START.back:t.k==='fix'?PB_START.fix:null;
+  const box=btns?'':`${t.k==='rules'?`<div class="pbx-chips">${PB_RULES.map((r,i)=>`<button class="pbx-chip${PB.rules.includes(r)?' on':''}" data-pb-rule="${i}">${esc(r)}</button>`).join('')}</div>`:''}
+    ${starters?`<div class="pbx-chips">${starters.map(s=>`<button class="pbx-chip st" data-pb-start="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
+    ${pbField(`<textarea data-pb-in="draft" rows="2" autocomplete="off" placeholder="${t.k==='rules'?'Something else, e.g. don\'t bring up the bus thing':'Type it, or tap 🎤 to say it'}"></textarea>`,'draft')}
+    <div class="pbx-btns"><button class="cta" data-pb-act="send">${t.k==='rules'?(PB.rules.length?'Done':'No worries, skip'):'Add'}</button>${t.k==='impact'?'<button class="ghost" data-pb-act="skipimp">Skip this one</button>':''}</div>`;
+  return `<div class="pbx-row ${w}"><div class="pbx-compose" style="--c:${pbC(w)}">${pbAv(w)}<div><b class="pbx-who">${esc(pbN(w))}</b><h3>${esc(pbPrompt())}</h3>${box}${btns}</div></div></div>`; }
+function pbxTalk(){
+  const drill=PB.turn.who==='L'&&(PB.turn.k==='issue'||PB.turn.k==='more')?`<div class="pbx-drill${PB.drill?' open':''}"><button data-pb="drill">🔍 Drill deeper <small>for ${esc(pbN('R'))}</small></button>
+    ${PB.drill?`<ul>${PB_DRILL.map(([n,t])=>`<li><b>${n}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:''}</div>`:'';
+  return `<div class="pbx-thread"><svg class="pbx-svg" aria-hidden="true"></svg>${PB.msgs.map(pbBubble).join('')}${pbCompose()}</div>
+    <div class="pbx-foot">${PB.hist.length?'<button class="pbx-undo" data-pb="undo">↶ Undo</button>':''}${drill}</div>`; }
+/* threads: a curved line from each message to the next, zig-zagging across the screen */
+function pbThreads(){ const th=document.querySelector('.pbx-thread'), svg=th&&th.querySelector('.pbx-svg'); if(!svg) return;
+  const R=th.getBoundingClientRect(), els=[...th.querySelectorAll('.pbx-b,.pbx-tick,.pbx-compose')]; let d='', n=0;
+  svg.setAttribute('viewBox',`0 0 ${R.width} ${th.scrollHeight}`); svg.style.height=th.scrollHeight+'px';
+  for(let i=1;i<els.length;i++){ const a=els[i-1].getBoundingClientRect(), b=els[i].getBoundingClientRect(); if(Math.abs((a.left+a.right)/2-(b.left+b.right)/2)<20) continue;
+    const x1=(a.left+a.right)/2-R.left, y1=a.bottom-R.top, x2=(b.left+b.right)/2-R.left, y2=b.top-R.top, my=(y1+y2)/2;
+    d+=`<path d="M${x1} ${y1} C ${x1} ${my+30}, ${x2} ${my-30}, ${x2} ${y2}" class="${n++>=PB.drawn?'new':''}"/>`; }
+  svg.innerHTML=d; PB.drawn=n; }
+function pbAct(a){
+  const t=PB.turn, w=t.who, o=pbOther(w), box=document.querySelector('[data-pb-in="draft"]'), txt=(box?.value||'').trim();
+  const go=(msg,next)=>{ PB.hist.push({turn:t,len:PB.msgs.length,rules:[...PB.rules]}); if(msg) PB.msgs.push(msg); PB.turn=next; pbx(); };
+  if(a==='send'){
+    if(t.k==='rules'){ const all=[...PB.rules,txt].filter(Boolean); return go(all.length?{who:'L',k:'rules',t:all.join(' · ')}:null,{who:'R',k:'issue'}); }
+    if(!txt){ box?.focus(); toast(t.k==='back'?'Say it back in your own words first.':'Type or say something first.'); return; }
+    if(t.k==='issue') return go({who:w,k:'issue',t:txt},{who:o,k:'back',of:w});
+    if(t.k==='impact') return go({who:w,k:'impact',t:txt},{who:o,k:'back',of:w,imp:1});
+    if(t.k==='back') return go({who:w,k:'back',t:txt},{who:t.of,k:'check',imp:t.imp});
+    if(t.k==='fix') return go({who:w,k:'fix',t:txt},{who:o,k:'back',of:w,imp:t.imp}); }
+  if(a==='ok'){ go({who:w,k:'ok'},t.imp?{who:'C',k:'heard',n:w==='L'?1:2}:{who:w,k:'more'}); const b=document.querySelectorAll('.pbx-tick'); const r=b[b.length-1]?.getBoundingClientRect(); if(r) confetti(r.left+r.width/2,r.top,16); return; }
+  if(a==='nq') return go({who:w,k:'nq'},{who:w,k:'fix',imp:t.imp});
+  if(a==='skipimp') return go(null,{who:'C',k:'heard',n:w==='L'?1:2});
+  if(a==='more') return go(null,{who:w,k:'issue',again:true});
+  if(a==='done') return go(null,{who:w,k:'impact'});
+  if(a==='heard'){ if(t.n===1) return go({who:'C',k:'heard',t:`${pbN('L')} has been heard.`},{who:'L',k:'rules'});
+    PB.hist.push({turn:t,len:PB.msgs.length,rules:[...PB.rules]}); PB.msgs.push({who:'C',k:'heard',t:'Both sides heard.'}); PB.stage='ideas'; pbx(); return; }
+}
+function pbxIdeas(){
+  const col=w=>`<div class="pbx-said ${w}"><div class="pbx-saidh">${pbAv(w)}<b>${esc(pbN(w))}</b></div>${pbSaid(w).map(t=>`<span>${esc(t)}</span>`).join('')||'<span>—</span>'}</div>`;
+  const add=w=>`<div class="pbx-add" style="--c:${pbC(w)}">${pbField(`<input type="text" data-pb-in="idea|${w}" autocomplete="off" placeholder="${esc(pbN(w))}'s idea...">`,'idea|'+w)}<button class="cta" type="button" data-pb-ideaadd="${w}">Add</button></div>`;
+  return `<div class="pbx-table">${col('L')}<div class="pbx-mid"><h2 class="pbx-how">How do we deal with this?</h2>
+      <div class="pbx-ideas">${PB.ideas.map((d,i)=>{ const both=d.L&&d.R; return `<div class="pbx-idea${both?' both':''}${d.fresh?' new':''}" style="--c:${pbC(d.by)}">
+        <p>${pbAv(d.by)} ${esc(d.t)}</p><div class="pbx-votes">${['L','R'].map(w=>`<button class="pbx-vote${d[w]?' on':''}" style="--c:${pbC(w)}" data-pb-vote="${i}|${w}">${d[w]?'✓':'○'} Works for ${esc(pbN(w))}</button>`).join('')}</div>
+        ${both?`<button class="cta pbx-pick" data-pb-pick="${i}">Pick this one 🤝</button>`:''}<button class="pbx-del" data-pb-del="${i}" aria-label="Remove idea">×</button></div>`; }).join('')||'<p class="pbx-empty">Ideas from both sides. Silly ones welcome.</p>'}</div></div>${col('R')}</div>
+    <div class="pbx-adds">${add('L')}${add('R')}</div>
+    <div class="pbx-foot"><button class="pbx-undo" data-pb="totalk">↶ Back to the conversation</button></div>`; }
+function pbxPlan(){ const d=PB.ideas[PB.pick];
+  return `<div class="pbx-center pbx-mid"><div class="pbx-card pbx-plan"><div class="pbx-pair">${pbAv('L')}<span>🤝</span>${pbAv('R')}</div><h2>You met in the middle.</h2>
+    <p class="pbx-strong">Our plan: ${esc(d?d.t:'')}</p>
+    <div class="pbx-wills">${['L','R'].map(w=>`<label style="--c:${pbC(w)}"><b>${esc(pbN(w))} will...</b>${pbField(`<input type="text" data-pb-in="will|${w}" value="${esc(PB.will[w])}" autocomplete="off">`,'will|'+w)}</label>`).join('')}</div>
+    <h3>We'll check in</h3><div class="pbx-chips c">${PB_CHECK.map(c=>`<button class="pbx-chip${PB.check===c?' on':''}" data-pb-check="${esc(c)}">${c}</button>`).join('')}</div>
+    <p class="pbx-soft">Didn't work? No drama. We do Plan B again.</p>
+    <div class="pbx-btns c"><button class="cta" data-pb="pdf">Download our plan</button><button class="ghost" data-pb="toideas">Back to ideas</button><button class="ghost" data-pb="finish">Finish (clears it)</button></div></div></div>`; }
+
 function pbClick(e){
-  if(e.target.closest('[data-pb-stop]')){ pbReset(); return false; }
   const b=e.target.closest('[data-pb]'); if(b){ const a=b.dataset.pb;
-    if(a==='next'){ PB.step=Math.min(5,PB.step+1); pbRender(); window.scrollTo({top:0}); if(PB.step===5){ setTimeout(()=>{ const r=document.querySelector('.pb-bridge')?.getBoundingClientRect(); if(r) confetti(r.left+r.width/2,r.top+40,40); },500); } }
-    if(a==='back'){ PB.step=Math.max(0,PB.step-1); pbRender(); }
-    if(a==='pause'){ PB.paused=true; pbRender(); }
-    if(a==='resume'){ PB.paused=false; pbRender(); }
+    if(a==='open'){ if(pbReady()) pbOpen(); }
+    if(a==='close') pbClose();
+    if(a==='talk'){ PB.stage='talk'; pbx(); }
+    if(a==='pause'){ PB.paused=true; pbx(); }
+    if(a==='resume'){ PB.paused=false; pbx(); }
+    if(a==='drill'){ PB.drill=!PB.drill; pbx(); }
+    if(a==='undo'){ const h=PB.hist.pop(); if(h){ PB.msgs.length=h.len; PB.turn=h.turn; PB.rules=h.rules; PB.drawn=0; pbx(); } }
+    if(a==='totalk'){ PB.stage='talk'; const h=PB.hist.pop(); if(h){ PB.msgs.length=h.len; PB.turn=h.turn; } pbx(); }
+    if(a==='toideas'){ PB.stage='ideas'; pbx(); }
     if(a==='clear'){ pbReset(); pbRender(); window.scrollTo({top:0}); toast("All cleared. Nothing was saved."); }
+    if(a==='finish'){ pbReset(); toast("Plan B cleared. Nothing was saved."); }
     if(a==='pdf') pbPdf();
+    if(a==='xadd') pbXAdd();
     return true; }
   const by=e.target.closest('[data-pb-by]'); if(by){ PB.by=by.dataset.pbBy; pbRender(true); setTimeout(()=>document.querySelector('.pb-ta')?.focus({preventScroll:true}),50); return true; }
-  const tp=e.target.closest('[data-pb-topic]'); if(tp){ const i=+tp.dataset.pbTopic; PB.topic=PB.topic===i?-1:i; pbRender(true); return true; }
-  const h=e.target.closest('[data-pb-hint]'); if(h){ const [i,v]=h.dataset.pbHint.split('|'); qtTog(PB.hint[+i],v); pbRender(true); return true; }
-  const w=e.target.closest('[data-pb-who]'); if(w){ const i=+w.dataset.pbWho; PB.who=PB.who===i?-1:i; pbRender(true); return true; }
-  const th=e.target.closest('[data-pb-their]'); if(th){ qtTog(PB.theirs,+th.dataset.pbTheir); pbRender(true); return true; }
-  const ck=e.target.closest('[data-pb-ck]'); if(ck){ const [i,k]=ck.dataset.pbCk.split('|'), d=PB.ideas[+i], was=pbGood(+i); d[k]=!d[k]; if(!pbGood(+i)&&PB.pick===+i) PB.pick=-1; pbRender(true);
-    if(!was&&pbGood(+i)){ const el=document.querySelectorAll('.pb-idea')[+i]; if(el){ const r=el.getBoundingClientRect(); confetti(r.left+r.width/2,r.top,22); } } return true; }
-  const pk=e.target.closest('[data-pb-pick]'); if(pk){ PB.pick=+pk.dataset.pbPick; pbRender(true); return true; }
-  const dl=e.target.closest('[data-pb-del]'); if(dl){ const i=+dl.dataset.pbDel; PB.ideas.splice(i,1); if(PB.pick===i) PB.pick=-1; else if(PB.pick>i) PB.pick--; pbRender(true); return true; }
-  const cc=e.target.closest('[data-pb-check]'); if(cc){ const v=PB_CHECK[+cc.dataset.pbCheck]; PB.check=PB.check===v?'':v; pbRender(true); return true; }
+  const dl0=e.target.closest('[data-pb-deal]'); if(dl0){ qtTog(PB.deal,+dl0.dataset.pbDeal); pbRender(true); return true; }
+  const xd=e.target.closest('[data-pb-xdel]'); if(xd){ PB.extra.splice(+xd.dataset.pbXdel,1); pbRender(true); return true; }
+  const mi=e.target.closest('[data-pb-mic]'); if(mi){ pbMic(mi.dataset.pbMic); return true; }
+  const co=e.target.closest('[data-pb-col]'); if(co){ const [w,i]=co.dataset.pbCol.split('|'); PB.P[w].col=+i; pbx(); return true; }
+  const em=e.target.closest('[data-pb-emo]'); if(em){ const [w,x]=em.dataset.pbEmo.split('|'); PB.P[w].emo=x; pbx(); return true; }
+  const ia=e.target.closest('[data-pb-ideaadd]'); if(ia){ pbIdeaAdd(ia.dataset.pbIdeaadd); return true; }
+  const ac=e.target.closest('[data-pb-act]'); if(ac){ pbAct(ac.dataset.pbAct); return true; }
+  const st=e.target.closest('[data-pb-start]'); if(st){ const box=document.querySelector('[data-pb-in="draft"]'); if(box){ box.value=st.dataset.pbStart+' '; box.focus(); box.setSelectionRange(box.value.length,box.value.length); } return true; }
+  const ru=e.target.closest('[data-pb-rule]'); if(ru){ qtTog(PB.rules,PB_RULES[+ru.dataset.pbRule]); ru.classList.toggle('on'); const s=document.querySelector('[data-pb-act="send"]'); if(s) s.textContent=PB.rules.length?'Done':'No worries, skip'; return true; }
+  const cr=e.target.closest('[data-pb-car]'); if(cr){ const c=document.getElementById('pbCar'); if(c) c.scrollBy({left:(+cr.dataset.pbCar)*c.clientWidth,behavior:calm()?'auto':'smooth'}); return true; }
+  const vo=e.target.closest('[data-pb-vote]'); if(vo){ const [i,w]=vo.dataset.pbVote.split('|'), d=PB.ideas[+i], was=d.L&&d.R; d[w]=!d[w]; PB.ideas.forEach(x=>x.fresh=false); pbx();
+    if(!was&&d.L&&d.R){ const el=document.querySelectorAll('.pbx-idea')[+i]; const r=el?.getBoundingClientRect(); if(r) confetti(r.left+r.width/2,r.top,24); } return true; }
+  const pk=e.target.closest('[data-pb-pick]'); if(pk){ PB.pick=+pk.dataset.pbPick; PB.stage='plan'; pbx(); setTimeout(()=>confetti(innerWidth/2,innerHeight/3,50),600); return true; }
+  const dl=e.target.closest('[data-pb-del]'); if(dl){ PB.ideas.splice(+dl.dataset.pbDel,1); pbx(); return true; }
+  const cc=e.target.closest('[data-pb-check]'); if(cc){ PB.check=PB.check===cc.dataset.pbCheck?'':cc.dataset.pbCheck; pbx(); return true; }
   return false;
 }
-document.addEventListener('submit',e=>{ if(!e.target.matches||!e.target.matches('[data-pb-form]')) return; e.preventDefault(); const inp=document.getElementById('pbIdea'), t=inp.value.trim(); if(!t) return; PB.ideas.forEach(x=>x.fresh=false); PB.ideas.push({t,me:false,them:false,can:false,fresh:true}); pbRender(true); PB.ideas.forEach(x=>x.fresh=false); document.getElementById('pbIdea')?.focus({preventScroll:true}); });
+function pbXAdd(){ const i=document.getElementById('pbExtra'), t=(i?.value||'').trim(); if(t&&PB.extra.length<6){ PB.extra.push(t); pbRender(true); document.getElementById('pbExtra')?.focus({preventScroll:true}); } }
+function pbIdeaAdd(w){ const inp=document.querySelector(`[data-pb-in="idea|${w}"]`), t=(inp?.value||'').trim(); if(!t){ inp?.focus(); return; } PB.ideas.forEach(x=>x.fresh=false); PB.ideas.push({t,by:w,L:false,R:false,fresh:true}); pbx(); document.querySelector(`[data-pb-in="idea|${w}"]`)?.focus({preventScroll:true}); }
+document.addEventListener('keydown',e=>{ if(e.key!=='Enter'||current!=='planb') return; const el=e.target;
+  if(el.id==='pbExtra'){ e.preventDefault(); pbXAdd(); }
+  const k=el.dataset&&el.dataset.pbIn; if(k&&k.startsWith('idea|')){ e.preventDefault(); pbIdeaAdd(k.slice(5)); } });
+document.addEventListener('keydown',e=>{ if(!PB.open||e.key!=='Enter'||e.shiftKey) return; if(e.target.matches&&e.target.matches('[data-pb-in="draft"]')){ e.preventDefault(); pbAct('send'); } });
 document.addEventListener('input',e=>{
   if(current!=='planb') return; const el=e.target;
   if(el.classList&&el.classList.contains('pb-temp')){ PB.temp=+el.value; const t=document.getElementById('pbTemp'); if(t) t.innerHTML=pbTempHTML(); return; }
   const k=el.dataset&&el.dataset.pbIn; if(!k) return;
-  if(k.startsWith('ans|')) PB.ans[+k.split('|')[1]]=el.value; else PB[k]=el.value;
-  if(k==='prob'){ const n=document.querySelector('[data-pb="next"]'); if(n) n.disabled=!(PB.by&&(PB.topic>=0||PB.prob.trim())); }
+  if(k==='prob'){ PB.prob=el.value; const n=document.querySelector('[data-pb="open"]'); if(n){ n.disabled=!pbReady(); } return; }
+  if(k.startsWith('name|')){ PB.P[k.slice(5)].name=el.value; return; }
+  if(k.startsWith('will|')){ PB.will[k.slice(5)]=el.value; return; }
 });
+addEventListener('resize',()=>{ if(PB.open&&PB.stage==='talk') pbThreads(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&PB.open&&!document.body.classList.contains('bf-open')) pbClose(); });
 function pbPdf(){
   if(!window.jspdf){ toast("The PDF maker didn't load. Check the internet connection and try again."); return; }
-  const S=skPdfBase(), d=S.d, C=[214,76,124], idea=PB.ideas[PB.pick];
-  d.setFillColor(214,76,124); d.roundedRect(S.L,12,S.W,26,6,6,'F');
+  const S=skPdfBase(), d=S.d, C=[46,92,70], idea=PB.ideas[PB.pick], L=pbN('L'), R=pbN('R');
+  d.setFillColor(46,92,70); d.roundedRect(S.L,12,S.W,26,6,6,'F');
   d.setFont('helvetica','bold'); d.setFontSize(22); d.setTextColor(255,255,255); d.text('Our Plan B',S.L+8,27);
-  d.setFontSize(10); d.setFont('helvetica','normal'); d.text(`${PB.name?PB.name+'  ·  ':''}${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}`,S.L+8,34);
+  d.setFontSize(10); d.setFont('helvetica','normal'); d.text(`${L} & ${R}  ·  ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}`,S.L+8,34);
   S.y=50; const list=arr=>{ (arr.length?arr:['________________']).forEach((x,i)=>S.text('-  '+x,{gap:i===arr.length-1?1.5:0})); };
-  S.h('The problem we worked on',C); S.text(pbProblem(),{b:true}); if(PB.by) S.text(PB.by==='us'?'Raised by the adult':'Raised by the young person',{s:9,c:S.grey});
-  S.h('My side',C); list(pbMine());
-  S.h(`Their side (${PB.who>=0?PB_WHO[PB.who]:'the other person'})`,C); list(pbTheirs());
+  S.h('The problem',C); S.text(pbProblem(),{b:true}); if(PB.extra.length) S.text('Also here: '+PB.extra.join(', '),{s:9.5,c:S.grey});
+  const said=w=>pbSaid(w).map(t=>t.replace('🌊 ','Impact: '));
+  S.h(`${L}'s side`,C); list(said('L'));
+  S.h(`${R}'s side`,C); list(said('R'));
+  const nm=w=>w==='L'?L:R, lab={issue:'said',back:'heard it as',fix:'clarified',rules:'asked',impact:'said the impact is'};
+  const conv=PB.msgs.filter(m=>lab[m.k]).map(m=>`${nm(m.who)} ${lab[m.k]}: "${m.t}"`);
+  if(conv.length){ S.h('How the conversation went',C); list(conv); }
   S.h('Our plan',C); S.text(idea?idea.t:'________________',{b:true,s:12});
-  S.text(`I will: ${PB.iWill.trim()||'________________'}`); S.text(`${pbWho()[0].toUpperCase()+pbWho().slice(1)} will: ${PB.theyWill.trim()||'________________'}`);
-  S.text(`We'll check in: ${PB.check||'________________'}`);
+  S.text(`${L} will: ${PB.will.L.trim()||'________________'}`); S.text(`${R} will: ${PB.will.R.trim()||'________________'}`);
+  S.text(`Check in: ${PB.check||'________________'}`);
   const other=PB.ideas.filter((_,i)=>i!==PB.pick).map(x=>x.t); if(other.length){ S.h('Other ideas we had',C); list(other); }
-  S.y+=4; S.text("If it doesn't work, no drama. We come back and do Plan B again.",{c:S.grey,s:9.5});
-  saveBlob(d.output('blob'),`${PB.name?PB.name+' ':''}Plan B.pdf`).then(ok=>{ if(ok) toast("Downloaded. Remember to delete it from Downloads on shared computers."); });
+  S.y+=4; S.text("Didn't work? No drama. We do Plan B again.",{c:S.grey,s:9.5});
+  saveBlob(d.output('blob'),`${L} Plan B.pdf`).then(ok=>{ if(ok) toast("Downloaded. Remember to delete it from Downloads on shared computers."); });
 }
 
 /* ---------- My attendance: Attendance & Wellbeing Survey (from the planner). Nothing is saved; it lives in this page until cleared. ---------- */
@@ -5240,6 +5552,115 @@ function cqPdf(){
   saveBlob(d.output('blob'),`${name?name+' ':''}career profile.pdf`).then(ok=>{ if(ok) toast("Downloaded. Remember to delete it from Downloads on shared computers."); });
 }
 
+/* ---------- Airtime: four squares around a "start convo" circle. Hold your square while you talk. Guess, then reveal how the airtime got shared. Up to 30 minutes. Nothing is saved. ---------- */
+const AIR_PAL=["#FFB547","#7FD49A","#B9A2FF","#FF8C7A","#7CC7F2","#F7DE6A"];
+const AIR_MAX=30*60*1000;
+const AIR={stage:'setup', seats:[0,1,2,3].map(i=>({on:false,name:'',col:i})), el:0, paused:false, last:0,
+  ms:[0,0,0,0], turns:[0,0,0,0], held:[false,false,false,false], ptr:[null,null,null,null], since:[0,0,0,0],
+  over:0, overOn:false, overMs:0, quiet:0, guess:[25,25,25,25], gOver:0, endArm:false, timer:null};
+const airOn=()=>[0,1,2,3].filter(i=>AIR.seats[i].on);
+const airN=i=>(AIR.seats[i].name.trim()||`Player ${i+1}`).slice(0,16);
+const airC=i=>AIR_PAL[AIR.seats[i].col];
+const airFmt=ms=>{ const s=Math.round(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+const airTotal=()=>airOn().reduce((a,i)=>a+AIR.ms[i],0);
+const airPct=i=>{ const t=airTotal(); return t?Math.round(AIR.ms[i]/t*100):0; };
+function airClear(){ Object.assign(AIR,{el:0,paused:false,last:0,ms:[0,0,0,0],turns:[0,0,0,0],held:[false,false,false,false],ptr:[null,null,null,null],since:[0,0,0,0],over:0,overOn:false,overMs:0,quiet:0,gOver:0,endArm:false}); clearInterval(AIR.timer); }
+function airtimeHTML(){ setTimeout(airShow,0); return head("Airtime")+`<div class="air-holder"></div>`; }
+function airShow(){ document.body.classList.add('air-on'); airDraw(); }
+function airClose(){ airClear(); AIR.stage='setup'; document.getElementById('airx')?.remove(); document.body.classList.remove('air-on'); if(current==='airtime'){ current='home'; render(); } }
+function airSquare(i){ const s=AIR.seats[i], st=AIR.stage, top=i<2, c=airC(i);
+  if(st==='setup'){
+    if(!s.on) return `<div class="air-sq off ${top?'top':'bot'}"><button class="air-join" data-air-join="${i}"><span>＋</span>Join</button></div>`;
+    return `<div class="air-sq ${top?'top':'bot'}" style="--c:${c}"><div class="air-sqin">
+      <button class="air-tick on" data-air-join="${i}" aria-label="Leave this square">✓</button>
+      <input class="air-name" data-air-name="${i}" value="${esc(s.name)}" placeholder="Your name" autocomplete="off" aria-label="Name">
+      <div class="air-pal">${AIR_PAL.map((p,k)=>`<button class="air-sw${s.col===k?' on':''}" style="background:${p}" data-air-col="${i}|${k}" aria-label="Colour ${k+1}"></button>`).join('')}</div></div></div>`; }
+  if(!s.on) return `<div class="air-sq off ${top?'top':'bot'}"></div>`;
+  if(st==='talk') return `<button class="air-sq air-btn ${top?'top':'bot'}${AIR.held[i]?' on':''}" data-air-btn="${i}" style="--c:${c}" aria-label="Hold while ${esc(airN(i))} is talking">
+      <span class="air-sqin"><b>${esc(airN(i))}</b><span class="air-time" id="airT${i}">${airFmt(AIR.ms[i])}</span><small id="airS${i}">${AIR.held[i]?'Talking...':'Hold while you talk'}</small></span></button>`;
+  if(st==='guess') return `<div class="air-sq ${top?'top':'bot'}" style="--c:${c}"><div class="air-sqin"><b>${esc(airN(i))}</b>
+      <span class="air-gq">How much of the talking did you do?</span><b class="air-gv" id="airG${i}">${AIR.guess[i]}%</b>
+      <input type="range" min="0" max="100" step="5" value="${AIR.guess[i]}" data-air-guess="${i}" aria-label="${esc(airN(i))}'s guess"></div></div>`;
+  return '';
+}
+function airCircle(){ const st=AIR.stage, n=airOn().length;
+  if(st==='setup') return `<button class="air-circ go" data-air="start"${n?'':' disabled'}><b>Start convo</b>${n?'':'<small>Join a square first</small>'}</button>`;
+  if(st==='talk') return `<div class="air-circ talk"><b class="air-clock" id="airClock">${airFmt(AIR.el)}</b><span class="air-bar" id="airBar">${airOn().map(i=>`<i style="background:${airC(i)}"></i>`).join('')}</span>
+      <button class="air-fin" data-air="finish" id="airFin">Finish convo</button></div>`;
+  if(st==='guess') return `<button class="air-circ go" data-air="reveal"><b>Reveal the airtime</b></button>`;
+  const t=airTotal(); let a=0; const segs=airOn().map(i=>{ const s=a, e=a+(t?AIR.ms[i]/t*360:360/n); a=e; return `${airC(i)} ${s}deg ${e}deg`; }).join(',');
+  return `<div class="air-circ donut" style="background:conic-gradient(${segs})"><span><b>${airFmt(AIR.el)}</b><small>convo</small></span></div>`; }
+function airUnder(){ const st=AIR.stage, n=airOn().length;
+  if(st==='talk') return `<div class="air-under"><span class="air-nudge" id="airNudge">One at a time ✋</span><button class="air-mini" data-air="pause" id="airPause">${AIR.paused?'▶ Keep going':'❚❚ Pause'}</button></div>`;
+  if(st==='guess'&&n>1) return `<div class="air-under air-og"><span>Talk-overs?</span><button data-air-og="-1" aria-label="Fewer">−</button><b id="airOG">${AIR.gOver}</b><button data-air-og="1" aria-label="More">+</button></div>`;
+  if(st==='reveal') return `<div class="air-under">${n>1?`<span class="air-ov">Talk-overs: <b>${AIR.over}</b> · guessed ${AIR.gOver}</span>`:''}<div class="air-endbtns"><button class="air-mini solid" data-air="again">Go again</button><button class="air-mini" data-air="done">Done</button></div></div>`;
+  return ''; }
+function airDraw(){
+  let el=document.getElementById('airx');
+  if(!el){ el=document.createElement('div'); el.id='airx'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Airtime'); document.body.appendChild(el); }
+  el.className='airx st-'+AIR.stage+(AIR.paused?' paused':'');
+  if(AIR.stage==='reveal'){ el.innerHTML=airWaffle(); setTimeout(()=>confetti(innerWidth/2,innerHeight/2,40),1400); return; }
+  el.innerHTML=`${[0,1,2,3].map(airSquare).join('')}<div class="air-centre">${airCircle()}${airUnder()}</div>
+    <button class="air-x" data-air="close" aria-label="Close Airtime">✕</button><button class="air-pz" data-bf-open="stop" aria-label="PAUSE button" title="PAUSE button"><i></i></button>`;
+  if(AIR.stage==='talk') airTick();
+}
+/* the reveal: 100 square blocks (10 x 10). Each person's colour fills as many blocks as their share of the talking */
+function airWaffle(){ const on=airOn(), solo=on.length===1, t=solo?AIR.el:airTotal();
+  const parts=solo?[{i:on[0],v:AIR.ms[on[0]]},{i:-1,v:Math.max(0,AIR.el-AIR.ms[on[0]])}]:on.map(i=>({i,v:AIR.ms[i]}));
+  const raw=parts.map(p=>t?p.v/t*100:100/parts.length), fl=raw.map(Math.floor); let left=100-fl.reduce((a,b)=>a+b,0);
+  raw.map((r,k)=>[r-fl[k],k]).sort((a,b)=>b[0]-a[0]).forEach(([,k])=>{ if(left>0){ fl[k]++; left--; } });
+  const cells=[], labs=[]; let c=0;
+  const pos=idx=>`grid-column:${Math.floor(idx/10)+1};grid-row:${idx%10+1}`, stripes=[];
+  parts.forEach((p,k)=>{ const n=fl[k], col=p.i<0?'#3A4055':airC(p.i); if(n>0) labs.push({p,n,mid:(c+n/2)/10}); for(let j=0;j<n;j++){ const idx=c+j; cells.push(`<i style="background:${col};${pos(idx)};animation-delay:${(idx*14)}ms"></i>`); }
+    c+=n; });
+  return `<div class="air-waffle">${cells.join('')}
+      ${labs.map(({p,n,mid})=>`<div class="air-wl${n<9?' sm':''}" style="left:${(mid/10*100).toFixed(2)}%"><b>${p.i<0?'Quiet':esc(airN(p.i))}</b><span>${n}%</span>${p.i>=0?`<small>you guessed ${AIR.guess[p.i]}%</small>`:''}</div>`).join('')}</div>
+    <div class="air-foot">${on.length>1?`<span class="air-ov">Talk-overs: <b>${AIR.over}</b> · guessed ${AIR.gOver}</span>`:''}<span class="air-endbtns"><button class="air-mini solid" data-air="again">Go again</button><button class="air-mini" data-air="done">Done</button></span></div>`; }
+function airTick(){
+  if(AIR.stage!=='talk') return;
+  const now=performance.now(), dt=AIR.last?now-AIR.last:0; AIR.last=now; const on=airOn();
+  if(!AIR.paused){ AIR.el+=dt; let h=0;
+    on.forEach(i=>{ if(AIR.held[i]){ AIR.ms[i]+=dt; h++; } });
+    if(!h) AIR.quiet+=dt;
+    if(h>=2){ AIR.overMs+=dt; if(AIR.overMs>=2000&&!AIR.overOn){ AIR.overOn=true; AIR.over++; } } else { AIR.overMs=0; AIR.overOn=false; }
+    if(AIR.el>=AIR_MAX){ AIR.el=AIR_MAX; airFinish(); toast("That's 30 minutes. Time to wrap up!"); return; } }
+  document.getElementById('airNudge')?.classList.toggle('on',AIR.overOn);
+  document.querySelectorAll('.air-btn').forEach(b=>b.classList.toggle('wob',AIR.overOn&&AIR.held[+b.dataset.airBtn]));
+  const c=document.getElementById('airClock'); if(c){ c.textContent=airFmt(AIR.el); c.classList.toggle('late',AIR_MAX-AIR.el<=120000); }
+  const tot=airTotal(), bars=document.querySelectorAll('#airBar i');
+  on.forEach((i,k)=>{ const t=document.getElementById('airT'+i); if(t) t.textContent=airFmt(AIR.ms[i]); if(bars[k]) bars[k].style.flexGrow=tot?AIR.ms[i]/tot:1; });
+}
+function airPress(i,on,pid){
+  if(AIR.stage!=='talk') return; const b=document.querySelector(`[data-air-btn="${i}"]`);
+  if(on){ if(AIR.held[i]||AIR.paused) return; airTick(); AIR.held[i]=true; AIR.ptr[i]=pid; AIR.since[i]=performance.now(); }
+  else { if(!AIR.held[i]) return; airTick(); AIR.held[i]=false; AIR.ptr[i]=null; if(performance.now()-AIR.since[i]>=1000) AIR.turns[i]++; }
+  if(b){ b.classList.toggle('on',on); const s=document.getElementById('airS'+i); if(s) s.textContent=on?'Talking...':'Hold while you talk'; }
+}
+function airFinish(){ [0,1,2,3].forEach(i=>{ if(AIR.held[i]) airPress(i,false); }); clearInterval(AIR.timer); const n=airOn().length;
+  airOn().forEach(i=>AIR.guess[i]=n===1?50:Math.round(100/n/5)*5); AIR.stage='guess'; airDraw(); }
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest&&e.target.closest('[data-air-btn]'); if(!b) return; e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(_){} airPress(+b.dataset.airBtn,true,e.pointerId); });
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{ if(AIR.stage!=='talk') return; [0,1,2,3].forEach(i=>{ if(AIR.held[i]&&AIR.ptr[i]===e.pointerId) airPress(i,false); }); }));
+document.addEventListener('contextmenu',e=>{ if(e.target.closest&&e.target.closest('.airx')) e.preventDefault(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&AIR.stage==='talk') [0,1,2,3].forEach(i=>{ if(AIR.held[i]) airPress(i,false); }); });
+document.addEventListener('click',e=>{ if(!(e.target.closest&&e.target.closest('.air-pz'))||AIR.stage!=='talk'||AIR.paused) return; airTick(); AIR.paused=true; [0,1,2,3].forEach(i=>{ if(AIR.held[i]) airPress(i,false); }); airDraw(); },true);
+function airClick(e){
+  const jn=e.target.closest('[data-air-join]'); if(jn){ const s=AIR.seats[+jn.dataset.airJoin]; s.on=!s.on; airDraw(); return true; }
+  const cl=e.target.closest('[data-air-col]'); if(cl){ const [i,k]=cl.dataset.airCol.split('|'); AIR.seats[+i].col=+k; airDraw(); return true; }
+  const og=e.target.closest('[data-air-og]'); if(og){ AIR.gOver=Math.max(0,Math.min(20,AIR.gOver+ +og.dataset.airOg)); const b=document.getElementById('airOG'); if(b) b.textContent=AIR.gOver; return true; }
+  const a=e.target.closest('[data-air]'); if(!a) return false; const v=a.dataset.air;
+  if(v==='start'&&airOn().length){ airClear(); AIR.stage='talk'; AIR.last=performance.now(); airDraw(); AIR.timer=setInterval(airTick,100); }
+  if(v==='pause'){ airTick(); AIR.paused=!AIR.paused; [0,1,2,3].forEach(i=>{ if(AIR.held[i]) airPress(i,false); }); airDraw(); }
+  if(v==='finish'){ if(!AIR.endArm){ AIR.endArm=true; a.textContent='Tap again to finish'; a.classList.add('arm'); setTimeout(()=>{ AIR.endArm=false; const b=document.getElementById('airFin'); if(b){ b.textContent='Finish convo'; b.classList.remove('arm'); } },3000); } else airFinish(); }
+  if(v==='reveal'){ AIR.stage='reveal'; airDraw(); }
+  if(v==='again'){ airClear(); AIR.stage='setup'; airDraw(); }
+  if(v==='done'){ AIR.seats.forEach((s,i)=>Object.assign(s,{on:false,name:'',col:i})); airClose(); toast('All cleared. Nothing was saved.'); }
+  if(v==='close') airClose();
+  return true;
+}
+document.addEventListener('input',e=>{ const t=e.target; if(!t.dataset) return;
+  if(t.dataset.airName!=null){ AIR.seats[+t.dataset.airName].name=t.value; return; }
+  if(t.dataset.airGuess!=null){ const i=+t.dataset.airGuess; AIR.guess[i]=+t.value; const b=document.getElementById('airG'+i); if(b) b.textContent=t.value+'%'; } });
+
 const SVG=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const APPS=[
   {n:"How do I leave school?", go:"leaving", g:"linear-gradient(145deg,#7FF0E4,#2FD4C4)", i:SVG('<path d="M12 21V4"/><path d="M12 5h6l2 2.5-2 2.5h-6"/><path d="M12 11H6l-2 2.5L6 16h6"/>')},
@@ -5253,12 +5674,13 @@ const APPS=[
   {n:"Skills check-in", go:"skillcheck", g:"linear-gradient(145deg,#A8CCFF,#5B9BFF)", i:SVG('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>')},
   {n:"Feelings wheel", go:"emotions", g:"linear-gradient(145deg,#FFE07A,#FF9F6B 50%,#FF6FB4)", i:SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/>')},
   {n:"Sleep", go:"sleep", g:"linear-gradient(145deg,#B8B0FF,#6E62E6)", i:SVG('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path d="M16 4.5h3l-3 3.5h3"/>')},
-  {n:"My attendance", go:"attend", g:"linear-gradient(145deg,#A8F0E0,#3CCFB0)", i:SVG('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m8.5 14.5 2.3 2.3 4.7-4.6"/>')}
+  {n:"My attendance", go:"attend", g:"linear-gradient(145deg,#A8F0E0,#3CCFB0)", i:SVG('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m8.5 14.5 2.3 2.3 4.7-4.6"/>')},
+  {n:"Airtime", go:"airtime", g:"linear-gradient(145deg,#FFD08A,#FF9F45)", i:SVG('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>')}
 ];
 function appsHTML(){
   return `<section class="apps" aria-label="Tools">${APPS.map((a,i)=>`<button class="app${a.go||a.tm?'':' soon'}" ${a.tm?'data-tm-btn':a.go?`data-go="${a.go}"`:`data-soon="${i}"`} style="--g:${a.g}"><span class="ai">${a.i}</span>${a.go?(WIP.includes(a.go)?'<span class="wip-tag"><span>Under construction</span></span>':''):a.tm?'':'<span class="soon-tag">Soon</span>'}<b>${esc(a.n)}</b></button>`).join('')}</section>`;
 }
-const TONE={resume:'pink',leaving:'teal',portfolio:'violet',skillcheck:'blue',brain:'pink',quit:'green',help:'orange',planb:'rose',attend:'teal',emotions:'violet',sleep:'violet',career:'orange'};
+const TONE={resume:'pink',leaving:'teal',portfolio:'violet',skillcheck:'blue',brain:'pink',quit:'green',help:'orange',planb:'rose',attend:'teal',emotions:'violet',sleep:'violet',career:'orange',airtime:'orange'};
 function render(){
   brainStop();
   document.body.classList.toggle('tone-focus',!!TONE[current]); document.body.dataset.acc=TONE[current]||'';
@@ -5267,6 +5689,7 @@ function render(){
   try{ history.replaceState(null,'', current==='home' ? location.pathname + location.search : '#'+current); }catch(e){}
   if(current==='portfolio'){ app.innerHTML = flipbookHTML(); window.scrollTo({top:0}); return; }
   if(current==='career'){ app.innerHTML = careerHTML(); window.scrollTo({top:0}); return; }
+  if(current==='airtime'){ app.innerHTML = airtimeHTML(); window.scrollTo({top:0}); return; }
   if(current==='sleep'){ app.innerHTML = sleepHTML(); window.scrollTo({top:0}); return; }
   if(current==='emotions'){ app.innerHTML = emotionsHTML(); window.scrollTo({top:0}); return; }
   if(current==='attend'){ app.innerHTML = attendHTML(); window.scrollTo({top:0}); return; }
@@ -5997,6 +6420,7 @@ document.addEventListener('click',e=>{
   if(current==='emotions' && emClick(e)) return;
   if(current==='sleep' && slClick(e)) return;
   if(current==='career' && cqClick(e)) return;
+  if((current==='airtime'||document.getElementById('airx')) && airClick(e)) return;
   if(current==='skillcheck' && skClick(e)) return;
   if(current==='resume' && rbClick(e)) return;
   if(e.target.closest('[data-tb]')){tbMode=(tbMode+1)%3;renderTermbar();const r=e.target.closest('.termbar')?.querySelector('[data-tb]')?.getBoundingClientRect();if(r)confetti(r.left+r.width/2,r.top+r.height/2,12);return}
